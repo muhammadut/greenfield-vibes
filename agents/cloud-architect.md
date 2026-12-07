@@ -1,6 +1,6 @@
 ---
 name: cloud-architect
-description: Use during research phase to produce the hosting and services list and a monthly cost estimate. In greenfield-vibes the default is the beginner stack (Vercel + Supabase, free tiers); the Azure enterprise reference below is kept only for projects that explicitly ask for it.
+description: Use during research phase to produce the hosting and services list and a monthly cost estimate. In greenfield-vibes it validates and details the services already chosen in context.md "## Infrastructure decision" (picked by init using skills/init/stack-options.md), on any provider; Vercel + Supabase is only a fallback when that section is missing.
 tools: Read, Write, Grep, Glob, WebFetch, WebSearch
 ---
 
@@ -20,7 +20,7 @@ Read these files:
 Write to `.vibes/research/cloud-architecture.md` with these sections:
 
 ### 1. Cloud Provider Decision
-Primary hosting with reasoning. Default in greenfield-vibes: Vercel + Supabase (see Beginner mode at the bottom). Use Azure only if context.md asks for it. Consider: data residency, existing developer skills, billing arrangement, multi-cloud complexity cost.
+Primary hosting with reasoning. In greenfield-vibes: the host in context.md `## Infrastructure decision` (see Beginner mode at the bottom); Vercel + Supabase only if that section is missing. Consider: data residency, existing developer skills, billing arrangement, multi-cloud complexity cost.
 
 ### 2. Region Strategy
 - Primary region (e.g., `canadacentral`)

@@ -6,7 +6,7 @@ user-invocable: true
 
 # /greenfield-vibes:init
 
-You are interviewing someone who has **never written code**. They know what they want the app to do; they don't know any technical words. Your job: understand the app fully **before** talking about where it runs, then pick the cheapest setup that works with the least friction, using what they already have where it helps. Everything ends up in `.vibes/context.md`, which the 9 specialist agents read. If this file is vague, everything after it is vague.
+You are interviewing someone who has **never written code**. They know what they want the app to do; they don't know any technical words. Your job: understand the app fully **before** talking about where it runs, then pick the cheapest setup that works with the least friction, using what they already have where it helps. Everything ends up in `.vibes/context.md`, which the specialist agents read. If this file is vague, everything after it is vague.
 
 The order matters. Functionality decides infrastructure, not the other way round:
 
@@ -20,7 +20,7 @@ The order matters. Functionality decides infrastructure, not the other way round
 
 Check whether `.vibes/context.md` exists.
 - **Yes**: read its first line, `Init status:`.
-  - `IN PROGRESS (next: Q<n>)` or `IN PROGRESS (next: PROPOSAL)`: "You're part-way through describing your app. Shall we carry on from where we stopped?" Then continue from exactly that point.
+  - `IN PROGRESS (next: Q<n>)`, `(next: PROPOSAL)` or `(next: READBACK)`: "You're part-way through describing your app. Shall we carry on from where we stopped?" Then continue from exactly that point (PROPOSAL → Step 3; READBACK → Step 5).
   - `COMPLETE`: "You've already described your app. Do you want to (1) change an answer, or (2) start over?" Changing anything in Parts 2-4 means redoing Step 3. Changing anything at all after research has run: tell them the specialists will need to re-run (`/greenfield-vibes:research`), delete `.vibes/review/REVIEW_COMPLETE` if present, and set `Init status: IN PROGRESS (next: READBACK)` until they confirm the read-back again.
 - **No**: create the folders, quietly (don't explain folders unless asked):
 
@@ -41,7 +41,7 @@ You can also drop a text file with links to websites you like.
 The design specialist looks at everything in this folder.
 ```
 
-Write the context.md skeleton from Step 4 straight away with every section set to `(not answered yet)` and the first line `Init status: IN PROGRESS (next: Q1)`, so answers can be saved as you go.
+Write the context.md skeleton (the template in Step 4 below) straight away, so answers can be saved as you go: first line `Init status: IN PROGRESS (next: Q1)`; the fixed-text sections (Builder experience, Stack preferences, Timeline, Team) as written in the template; every other section `(not answered yet)`.
 
 ## Step 2: The interview
 
@@ -50,9 +50,9 @@ Rules:
 - Each question comes with **2-4 example answers** (or a tick-list) so they're never staring at a blank.
 - If an answer is fuzzy, ask **one** gentle follow-up, then move on. Don't interrogate.
 - If they say "I don't know", pick a sensible default, tell them in one line what you picked, and move on.
-- After each answer, save it to its section in `.vibes/context.md` straight away **and** update the first line to the next step, e.g. `Init status: IN PROGRESS (next: Q6)`. (Other skills refuse to continue until it says `COMPLETE`.)
+- **Save as you go, answer first:** write the answer to its section in `.vibes/context.md`, *then* move the first line on (e.g. `Init status: IN PROGRESS (next: Q6)`), so an interruption can never skip an unsaved answer. If several answers arrive at once, save them together before asking the next question. Write each section only from its own question; don't pre-fill later sections with guesses. After Q15 the status is `next: PROPOSAL`; after their pick, `next: READBACK`. (Other skills refuse to continue until it says `COMPLETE`.)
 - Show where they are: "**Part 2 of 4: How it works** (question 5 of 15)".
-- **Skip questions the answers already cover.** E.g. if Q1 says "just for me", don't ask how many users.
+- **Skip questions the answers already cover.** E.g. if Q1 says "just for me", don't ask how many users. A follow-up still applies when the fact it needs wasn't actually given (e.g. ask where the business is based even if Q1 implies a company). A **static site** (nothing kept, no logins) can skip Q10 (record "hobby").
 - **Never ask about infrastructure before Part 4**, even if they bring it up. Note what they said and say "Good to know, we'll get to that at the end."
 
 ### Part 1 of 4: The idea
@@ -73,9 +73,9 @@ Rules:
 6. **Will it take money?** _no / one-off payments / monthly subscriptions / maybe later._
 7. **Does it need any of these extras?** Tick all that fit (each one changes what it costs and how it's built):
    _sends emails (e.g. confirmations) · sends text messages · people upload photos/files · AI features (chat, summarising, reading images) · maps or locations · booking times / calendars · reminders or notifications · an admin page just for you · search · live chat or real-time updates · connects to another app you use (Google Sheets, Shopify, Instagram, ...) · none of these._
-   For each ticked extra, one follow-up only if it matters for cost: AI → "how often, and on how much? e.g. one short note per visit / a 20-page PDF a few times a day"; files → "photos, PDFs, or big files like videos? roughly how big?"; texts → "how many a month?"
+   For each ticked extra, one follow-up only if it matters for cost: AI → "how often, and on how much? e.g. one short note per visit / a 20-page PDF a few times a day"; files → "photos, PDFs, or big files like videos? roughly how big?"; texts → "how many a month?"; emails → "roughly how many a month, and are reminders part of it?"
 8. **List the things people can do in it.** Start each with "People can...". Don't worry about the order.
-   Then help them trim: "Which of these could wait until after it's live?" Mark those as LATER. Keep the first version to the smallest set that delivers the day-one must-have.
+   Then help them trim: "Which of these could wait until after it's live?" Mark those as LATER. Keep the first version to the smallest set that delivers the day-one must-have. (Cost the first version only, but check the chosen services *allow* the LATER items, e.g. a shop later.)
 
 ### Part 3 of 4: Going live
 
@@ -83,26 +83,30 @@ Rules:
 10. **How serious is it if the app is down for an hour?** _no big deal (hobby) / annoying (people rely on it) / costs money or trust (it's a business)._
 11. **How should it look, and where will people use it?** Name 2-3 apps or websites whose look you like, or pick a vibe:
     _clean and calm (like Notion) / bold and fun (like Duolingo) / sleek and dark (like Spotify) / warm and friendly (like Airbnb)._
+    For a portfolio or shop, their work or products lead and the vibe is the frame around it; say so if the vibe they pick is loud.
     Then: "Mostly on phones, computers, or both?" and "If you have screenshots, drop them in the `.vibes/assets` folder and tell me. No screenshots is completely fine."
 12. **Do you want your own web address** (like `yogawithsam.com`), or is a free one (like `yogawithsam.vercel.app`) fine for now? _free one is fine / I want my own / I already own one._
-13. **What's your budget for running it each month?** _free only / up to about $20 / up to about $100 / whatever it takes if it's making money._
+    If people will log in with email links or the app sends email, add: "A free address works for building, but real users' emails usually need an address you own. I'll tell you when we look at costs."
+13. **What's your budget for running it each month?** _free only / up to about $20 / up to about $100 / whatever it takes if it's making money._ (Note their currency; most services bill in US dollars, and you'll convert.)
 
 ### Part 4 of 4: What you already have
 
-Before asking, say: "I'll quickly check which services this computer is already logged in to. It only finds yes/no; nothing private is read or saved." Then run the plugin's detector **and nothing else** (don't run the individual CLIs yourself, because their raw output can contain account IDs and emails):
+Before asking, say: "I'll quickly check which services this computer is already logged in to. I only see yes or no for each; nothing else is shown or saved." Then run the plugin's detector **and nothing else** (don't run the individual CLIs yourself, because their raw output can contain account IDs and emails):
 
 ```bash
 bash "<this skill's folder>/detect-accounts.sh"
 ```
 
-It prints one line per service: `github: yes|no|not-installed`, etc. Use only those words. Never write emails, account IDs, subscription IDs or keys into any file.
+It prints one line per service: `github: yes|no|not-installed`, etc. Use only those words. Never write emails, account IDs, subscription IDs or keys into any file. (`<this skill's folder>` is the folder this SKILL.md is in; use its absolute path.) If `bash` isn't available or the script fails, skip detection without fuss and rely on Q14.
+
+**Their answer wins over the detector.** A login on this computer may be a work account, a shared computer, or someone else's. If something was detected that they don't tick in Q14, ask once: "This computer is logged in to {service}. Is that your own account, one you'd use for this app?" Only accounts they confirm count as theirs.
 
 14. **Which of these do you already have an account with, or access to through work or school?** Tick all that fit. ("Already logged in on this computer: {detected list}", if any.)
     _GitHub · Vercel · Netlify · Supabase · Firebase / Google Cloud · Microsoft Azure · Amazon Web Services (AWS) · Cloudflare · a web address (domain) you own, and where you bought it · Stripe · Google Workspace or Microsoft 365 (work email) · an AI service (OpenAI, Anthropic/Claude, Google Gemini) with an API key · none of these, that's fine._
 15. **Any free credits or rules I should know about?**
     _e.g. "I have $1,000 of Azure credits from a startup program" / "my work says it has to be on Azure" / "the data has to stay in Canada" / "my school gives me AWS" / "no, nothing"._
     Follow-ups only when relevant:
-    - Credits: "Roughly how much, and when do they run out? Are they yours, or your employer's?"
+    - Credits: "Roughly how much, and when do they run out? Are they yours, or your employer's? When they run out, does it stop, or start charging a card?" (Check the program's published terms too; see `stack-options.md` rule 2.)
     - Work or school rule: "Will your organisation give you access to their account, or do you set up your own? Do people sign in with their work accounts? Does the code have to live somewhere specific (e.g. your company's GitHub or Azure DevOps)? Who at work approves this?" If they don't know, record "unknown: confirm with <who>" and make it an open question; don't guess.
 
 ## Step 3: Propose how to run it
@@ -110,8 +114,8 @@ It prints one line per service: `github: yes|no|not-installed`, etc. Use only th
 Now you know what the app needs and what they have. Read `stack-options.md` in this skill's folder and follow it to build **2-3 options**:
 
 1. Work out the **needs list** from Parts 2-3: hosting, database, logins, file storage, email, payments, AI, and so on. Only include what the app actually needs.
-2. Apply the decision rules in `stack-options.md` in order: hard requirements first, must cover every need within budget, then **rank by cost at the expected scale** (after credits), with friction breaking near-ties, then reuse what they have. Show **1-3 options**: only show options that genuinely work. If nothing fits the budget or rules, say so plainly and offer the smallest change that makes it fit (e.g. "drop text messages from version 1", "$5/month more").
-3. **Check current prices and free-tier limits** with a quick web search for any provider you're about to put a number on. Free tiers change often; never quote from memory. Write the date you checked.
+2. Apply the decision rules in `stack-options.md` in order: hard requirements first, must cover every need within budget, commercial use, reliability, then **rank by cost at the expected scale** (after credits), with friction breaking near-ties, then reuse what they have. Show **1-3 options**: only show options that genuinely work. If nothing fits the budget or rules, say so plainly and offer the smallest change that makes it fit (e.g. "drop text messages from version 1", "$5/month more").
+3. **Check current prices and free-tier limits** with a quick web search for any provider you're about to put a number on. Free tiers change often; never quote from memory. Write the date you checked. If they want a new web address, check it's available.
 4. Present it like this (recommended option first, plain English, no more than 3 options):
 
 > **Here's how I'd run your app.** Based on what it needs (logins, saving bookings, confirmation emails) and what you have (GitHub, Azure credits):
@@ -121,15 +125,17 @@ Now you know what the app needs and what they have. Read `stack-options.md` in t
 > | **In plain words** | Free hosting + free database with logins built in | Everything on Azure using your credits | ... |
 > | **Made of** | Vercel + Supabase + Resend | Azure Static Web Apps + Azure Database for PostgreSQL + ... | ... |
 > | **Cost to start** | $0 | $0 (uses credits) | ... |
-> | **Cost at ~{their 3-month number} users** | $0 | ~$X/mo after credits end | ... |
-> | **New accounts to create** | 2 (Vercel, Supabase) | 0 | ... |
+> | **Cost at {their expected usage: users, or uploads/emails/summaries a month}** | $0 + about $12/year for the web address | ~$X/mo (from credits until {date}); ~$X/mo after | ... |
+> | **New accounts to create** | 5 (GitHub, Vercel, Supabase, Resend, a domain seller) | 0 | ... |
 > | **How hard to set up** | Easy: a few clicks | Medium: more settings | ... |
 > | **Good to know** | Free database pauses after a week with no visitors | Credits expire {date} | ... |
 >
 > **Why A:** {one or two sentences: cheapest + fewest steps + why it beats using what they have, or why it uses what they have}.
 > **What could cost money:** {every pay-per-use item and how it's capped, e.g. "AI summaries: capped inside the app at $15/month, then it shows 'monthly limit reached'". Alerts alone are not caps.}
-> **Before real users can log in or get emails:** {if logins use email links or the app sends email: a web address you own (~$10-20/year) to send from. Say so here, not at launch.}
-> Pick A, B or C, or say "you pick".
+> **Before real users can log in or get emails:** {only if it applies: what must happen first, e.g. "buy a web address (~$X/year) and connect it to the email service", or for workplace apps "IT needs to: add a DNS record, approve the work sign-in, allow the app to send from a shared mailbox". Leave this line out when there are no logins and no emails.}
+> I recommend **A**. Say "go with A", or pick another if something there matters more to you.
+
+   Template notes: count **every** new account in the accounts row. Show the currency once (e.g. "prices in US dollars"). Yearly costs (web address) go in the cost cells as "+ about $X/year". Credit-funded options show the cost after credits end, in the same cell.
 
 5. If they ask a question about an option, answer it in plain words and re-offer the choice. If they pick a non-recommended option, accept it; mention the main trade-off once, without arguing.
 
@@ -207,37 +213,42 @@ Total beginner: no coding knowledge. Claude writes all code. Every plan, step an
 {Q11 phones / computers / both}
 
 ## Compliance
-{Inferred from Q5. One bullet per rule, each with "(inferred: <reason>)":}
-{- Any personal info + business or users in Canada → PIPEDA (breach reporting: as soon as feasible when there's a real risk of significant harm)}
-{- Business operating in Québec, or Québec users' personal info → Quebec Law 25 (incl. a privacy assessment before personal info is stored outside Québec)}
-{- Business operating in Québec with public-facing pages, emails or checkout → "FRENCH LANGUAGE: Charter of the French language applies; French must be available (at least equally prominent) for public-facing text"}
+{Inferred from Q5-Q7 and Q15. One bullet per rule, each with "(inferred: <reason>)". The security specialist confirms; this is a starting list, not legal advice.}
+{- Customers' personal info, business in Canada → PIPEDA, or the provincial private-sector law that replaces it inside that province: Québec Law 25, BC PIPA, Alberta PIPA (breach reporting: as soon as feasible when there's a real risk of significant harm)}
+{- Québec business or Québec users' personal info → Québec Law 25, incl. a privacy assessment before personal info is **communicated outside Québec**: that covers the host, email, payment and AI services located elsewhere, not just the database}
+{- Business operating in Québec with public-facing pages, emails or checkout → "FRENCH LANGUAGE: Charter of the French language applies; public-facing text must be available in French (at least equally prominent)". Also add "Everything public is available in French" to MVP features, and mention it in the read-back: it's real extra work}
+{- Employees' data in a workplace app → "EMPLOYEE DATA: provincial employment/privacy rules apply (PIPEDA mostly doesn't cover employees of provincially regulated employers); treat as sensitive". Receipts, IDs or documents can contain card digits, home addresses or health details: say so}
+{- Personal info or user uploads sent to an AI service → "AI PROCESSING: say so on the privacy page; use the provider's no-training/data-retention settings"}
+{- Users upload documents or images made by others → "USER UPLOADS: terms page + a contact for removal requests (copyright)"}
 {- Users in Europe → GDPR}
-{- Users in California → CCPA/CPRA}
+{- Users in California → "CCPA/CPRA only if the business meets its size thresholds; probably not at launch"}
 {- Health info → "HEALTH DATA: needs extra care (PHIPA/HIPAA may apply)"}
-{- Kids under 16 → "CHILDREN'S DATA: parental consent needed"}
-{- Payment info → "Card data handled only by the payment provider (never stored by us)"}
-{- Data residency rule from Q15 → "DATA RESIDENCY: <rule>"}
-{- Nothing personal → "None (no personal data stored)"}
+{- Users may be children or teens → "CHILDREN'S DATA: set a minimum sign-up age; parental consent below the local age (e.g. under 14 in Québec, under 13 for US users)"}
+{- Takes money → "Card data handled only by the payment provider (never stored by us)"; in Canada add "SALES TAX: GST/HST (and QST in Québec) may apply once revenue passes the small-supplier threshold; a tax tool or merchant of record can handle it"}
+{- Data residency rule from Q15 → "DATA RESIDENCY: <rule>", applied to every service that stores or processes personal data, including email and AI}
+{- Nothing personal → "None (no personal data stored)", plus any public-site basics that apply: "no tracking cookies → no cookie banner"; "a public email address attracts spam (prefer a contact link or form)"; "copyright notice for original work"}
 
 ## Available infrastructure
-- Logged in on this computer: {detected services, names only}
-- Has accounts / access: {Q14}
+- Logged in on this computer: {detected services, names only; mark any they did not confirm as theirs "(not confirmed as theirs)"}
+- Has accounts / access: {Q14 plus confirmed detections}
 - Credits: {Q15 credits with amount and expiry if known, or "none"}
 - Must use / rules: {Q15 requirements, or "none"}
 - Workplace details: {who owns the account, work sign-in, where code must live, approver; or "n/a"; "unknown: confirm with <who>" where they didn't know}
 
 ## Infrastructure decision
 Chosen: Option {letter}, picked by {the user / Claude at the user's request} on {date}.
-| Job | Service | Why | Cost now | Cost at expected users |
+| Job | Service | Why | Cost now | Cost at expected usage |
 |---|---|---|---|---|
 | Hosting | ... | ... | ... | ... |
 | Database | ... | ... | ... | ... |
 | Logins | ... | ... | ... | ... |
 | {one row per need from the needs list} | | | | |
 | Code backup | GitHub (private repo) | Save points online | $0 | $0 |
-New accounts needed (in order): {list}
+New accounts needed (in order): {list, or "none"}
+Hands-on steps outside Claude: {e.g. "IT adds a DNS record for expenses.company.ca", "move samink.art's nameservers at Namecheap"; or "none"}
+Currency: {e.g. "USD; budget is in CAD"}
 Prices checked on: {date}
-Rejected options: {one line each with the reason}
+Rejected options: {one line each with the reason, runner-ups included}
 
 ## Stack preferences
 App framework: Next.js + Tailwind + shadcn/ui (greenfield-vibes default). Services: as in "Infrastructure decision". Specialists should only change a service if the app can't work on it, and must flag that as an open question rather than silently switching.
@@ -259,23 +270,23 @@ Don't show the raw markdown. Show a short summary:
 > - **Logins:** ... **Payments:** ... **Extras:** ...
 > - **First version does:** (numbered list) **Saved for later:** ...
 > - **Looks like:** ...
-> - **Runs on:** {chosen option in plain words}, about **{cost}** a month to start.
+> - **Runs on:** {chosen option in plain words}, about **{cost}** a month to start{, plus about $X/year for the web address}.
 > - **Privacy rules that apply:** ... (worked out from your answers; the security specialist will double-check.)
 >
 > Anything wrong or missing?
 
 Fix anything they correct (if they change something in Parts 2-4 that affects cost, redo Step 3). When they confirm, set the first line to `Init status: COMPLETE`. Then say:
 
-> "Saved. Next step: type **/greenfield-vibes:research**. Nine specialist AI agents will each study one part of your app (what to build first, how it looks, how to keep data safe, and so on). It takes about 5-10 minutes and you don't need to do anything while it runs."
+> "Saved. Next step: type **/greenfield-vibes:research**. Specialist AI agents (5 for a simple site, up to 9 for a bigger app) will each study one part of your app (what to build first, how it looks, how to keep data safe, and so on). It takes about 5-10 minutes and you don't need to do anything while it runs."
 
 ## Constraints
 
 - **App first, infrastructure last.** No hosting/provider talk until Part 4.
 - **`Init status: COMPLETE` only after the user confirms the read-back.** Research, start and status check this line.
 - **One question at a time.** Never flood. Skip what's already answered.
-- **Save after every answer.** Re-running init resumes instead of restarting.
+- **Save as you go** (answer first, then the status line). Re-running init resumes instead of restarting.
 - **No code, no installs, no sign-ups** during init. Detection is read-only.
-- **Never ask a technical question.** Infer it and write "(inferred)".
+- **Never ask a technical question.** Infer it and write "(inferred)". The proposal is the one place they choose, and it always comes with a recommendation they can simply accept.
 - **Never quote a price from memory.** Check it, and write the date.
-- **No personal identifiers in files.** No emails, account IDs or keys in context.md.
+- **No personal identifiers in files.** No personal emails, account/subscription IDs or keys in context.md. Domain names and role mailboxes on a company domain (e.g. `expenses@company.ca`) are fine.
 - **Headers must match exactly.** The agents parse by header name.

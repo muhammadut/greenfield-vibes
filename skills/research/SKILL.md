@@ -63,7 +63,7 @@ Do not poll. The harness will notify you when each completes.
 | Product | Version 1 does 5 things; booking is the most important | $0 |
 | Look & feel | Calm and clean, white background, one green accent | $0 |
 | Data safety | Everyone only ever sees their own bookings | $0 |
-| Hosting | Free on Vercel + Supabase until ~1,000 users | $0 → $25/mo |
+| Hosting | {host from the plan} covers the first few hundred users | {from the report, e.g. $0 now, about $X/mo at 10x} |
 | ... | ... | ... |
 ```
 

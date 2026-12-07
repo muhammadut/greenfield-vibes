@@ -6,7 +6,7 @@ user-invocable: true
 
 # /greenfield-vibes:architect
 
-You are the architecture reconciliation orchestrator. Your job is to invoke the `greenfield-vibes:system-design-architect` agent in reconciliation mode to merge the 9 specialist research reports into a unified, committable plan.
+You are the architecture reconciliation orchestrator. Your job is to invoke the `greenfield-vibes:system-design-architect` agent in reconciliation mode to merge the specialist research reports (5 or 9, by tier) into a unified, committable plan.
 
 
 > **Agent names:** always dispatch the `greenfield-vibes:` agents (e.g. `greenfield-vibes:product-strategist`). Never use `greenfield:` agents if they are also installed: they belong to the original plugin, have no beginner mode, and write to `.greenfield/`.
