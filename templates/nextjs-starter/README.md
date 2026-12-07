@@ -1,8 +1,10 @@
-# nextjs-supabase-vercel (default for greenfield-vibes)
+# nextjs-starter (default for greenfield-vibes, any host)
 
 > **Status: v0.1.0, recipe-based.** This template has no copied files on purpose. `/greenfield-vibes:scaffold` builds the app with the official starter tools at their latest versions, then applies the plan. Pre-written template files go stale within months; the official tools don't.
 
-## What you get
+The **app** is always the same Next.js + Tailwind + shadcn/ui starter. The **services** (host, database, logins, email, ...) are whatever the user picked in `.vibes/context.md` → `## Infrastructure decision` (see `skills/init/stack-options.md`). Host-specific Next.js settings come from the cloud-architect's "Next.js settings for this host" section (scaffold Step 5b). The table below shows the default services.
+
+## What you get (default services)
 
 | Piece | Tool | Why it's the beginner default |
 |---|---|---|
@@ -31,7 +33,7 @@ Then, from the plan:
 5. `.github/workflows/ci.yml`: `npm ci`, `npm run lint`, `npm run build`.
 6. `npm run build` passes → `git init` → first save point → `npm run dev` → user opens localhost:3000.
 
-Supabase, Stripe and the Vercel deploy are **not** part of scaffold. They're roadmap milestones (`/greenfield-vibes:build`) and `/greenfield-vibes:ship`, so each arrives with its own click-by-click setup when it's needed.
+The database, logins, payments and the deploy are **not** part of scaffold. They're roadmap milestones (`/greenfield-vibes:build`) and `/greenfield-vibes:ship`, so each arrives with its own click-by-click setup when it's needed.
 
 ## When it's not the right template
 

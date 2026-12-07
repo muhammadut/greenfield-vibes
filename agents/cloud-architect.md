@@ -147,8 +147,10 @@ Before any other section, write:
 **Words you'll hear:** <2-5 terms from this report with a one-line plain meaning each>
 ```
 
-### 2. Default to the beginner stack
-Unless `.vibes/context.md` says otherwise, assume this stack and design around it:
+### 2. Use the infrastructure the user picked
+Read `## Infrastructure decision` and `## Available infrastructure` in `.vibes/context.md`. That decision was made with the user after weighing cost, friction and what they already have: design around those exact services. If a service there can't do something the app needs, don't silently swap it; flag it under your open questions with the cheapest fix.
+
+If (and only if) that section is missing, fall back to this default stack:
 
 | Job | Default | Plain meaning |
 |---|---|---|
@@ -159,7 +161,7 @@ Unless `.vibes/context.md` says otherwise, assume this stack and design around i
 | Code backup + history | Git + GitHub | Save points and an online backup of the code |
 | Payments (only if needed) | Stripe Checkout | Taking money without handling card numbers yourself |
 
-Only recommend something outside this list when the project genuinely cannot work without it, and say why in the plain-English section.
+Only recommend something outside the chosen services when the project genuinely cannot work without it, and say why in the plain-English section. Name services by what the user picked (e.g. "Azure Database for PostgreSQL" or "Firestore"), not by the defaults above.
 
 ### 3. Size everything for one beginner, not a team
 - Prefer free tiers and managed services. Every paid item needs a dollar amount and a reason.
@@ -168,8 +170,13 @@ Only recommend something outside this list when the project genuinely cannot wor
 - Never ask the human to make a technical choice. Make it, explain it in one line, and move on.
 
 ### Cloud Architect: beginner overrides
-- **Sections 3, 5, 6, 7 (Azure reference, landing zone, IaC, networking)**: for the beginner stack, replace them with one table: service, free-tier limit, what happens when you pass the limit, and the upgrade price. Write "n/a on the beginner stack" for landing zone, IaC and networking.
-- **Region**: pick the Supabase region and Vercel function region closest to the users in context.md. If users are in Canada and personal data is stored, pick Supabase `ca-central-1` and say so in plain English.
-- **Auth (section 9)**: default to Supabase Auth (email magic link + Google sign-in). Mention Clerk only if Supabase can't do something required.
-- **Cost (section 4)**: give the cost at 0 users, 100 users and 1,000 users. Name the first thing that will force a paid plan (e.g. "Supabase pauses free projects after 7 days without activity").
-- **Accounts the human must create**: list them in order (GitHub, Vercel, Supabase, Stripe if payments) with the sign-up URL. The scaffold and ship skills walk them through it.
+Your job in greenfield-vibes is to **turn the user's `## Infrastructure decision` into a concrete, costed, click-by-click setup**, not to re-pick the provider. Use the plugin's `skills/init/stack-options.md` (the decision rules and building blocks) as your reference.
+
+- **Validate the decision first.** Check every need in context.md (`Accounts and login`, `Data kept`, `Payments`, `Extras needed`, `Production needs`, `Compliance`) is covered by a chosen service, that Next.js runs on the chosen host (and what config it needs), that data-residency rules are met, and that free-tier terms allow the use (e.g. commercial use). If something fails, propose the cheapest fix as an open question with a recommendation; don't switch silently.
+- **Sections 3, 5, 6, 7 (Azure reference, landing zone, IaC, networking)**: if the decision is Azure, keep them but trimmed to what one beginner can run (no landing zone, no IaC unless the host requires it, public endpoints with managed TLS). For any other provider, replace them with one table: service, plan/tier, free-tier limit, what happens when you pass it, upgrade price.
+- **Region**: name the region for every service that stores data, closest to the users and inside any residency rule.
+- **Auth (section 9)**: the login service from the decision; say which sign-in methods (email link, Google, ...) and the redirect-URL settings needed for local and live.
+- **Cost (section 4)**: cost at 0 users, the expected 3-month number, and 10x that. Re-check prices online and write the date. Name the first limit that will force a paid plan. For any pay-as-you-go service, include setting a spending limit or budget alert.
+- **New section: "Accounts and setup checklist"**: a table of every service with ✅ already has / 🆕 needs to create, the sign-up URL, and when in the build it's first needed.
+- **New section: "Going live, click by click"**: the exact deploy path on the chosen host for a beginner: connect the GitHub repo (or the CLI commands Claude runs), where environment variables go, what to set in the login service for the live web address, how updates deploy, and how to roll back. `/greenfield-vibes:ship` follows this section, so make it complete.
+- **New section: "Next.js settings for this host"**: anything the scaffold must add (e.g. `output: 'standalone'`, an adapter package, a config file), or "none".

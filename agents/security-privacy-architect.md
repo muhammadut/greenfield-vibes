@@ -132,8 +132,10 @@ Before any other section, write:
 **Words you'll hear:** <2-5 terms from this report with a one-line plain meaning each>
 ```
 
-### 2. Default to the beginner stack
-Unless `.vibes/context.md` says otherwise, assume this stack and design around it:
+### 2. Use the infrastructure the user picked
+Read `## Infrastructure decision` and `## Available infrastructure` in `.vibes/context.md`. That decision was made with the user after weighing cost, friction and what they already have: design around those exact services. If a service there can't do something the app needs, don't silently swap it; flag it under your open questions with the cheapest fix.
+
+If (and only if) that section is missing, fall back to this default stack:
 
 | Job | Default | Plain meaning |
 |---|---|---|
@@ -144,7 +146,7 @@ Unless `.vibes/context.md` says otherwise, assume this stack and design around i
 | Code backup + history | Git + GitHub | Save points and an online backup of the code |
 | Payments (only if needed) | Stripe Checkout | Taking money without handling card numbers yourself |
 
-Only recommend something outside this list when the project genuinely cannot work without it, and say why in the plain-English section.
+Only recommend something outside the chosen services when the project genuinely cannot work without it, and say why in the plain-English section. Name services by what the user picked (e.g. "Azure Database for PostgreSQL" or "Firestore"), not by the defaults above.
 
 ### 3. Size everything for one beginner, not a team
 - Prefer free tiers and managed services. Every paid item needs a dollar amount and a reason.
@@ -154,10 +156,10 @@ Only recommend something outside this list when the project genuinely cannot wor
 
 ### Security & Privacy: beginner overrides
 Beginner apps get hacked in boring, predictable ways. Put these at the top of your threat model as **non-negotiable** for the beginner stack:
-1. **Supabase Row Level Security (RLS) is ON for every table**, with a written policy per table. (Plain meaning: the database checks "is this your data?" on every request.) An app with RLS off leaks every user's data.
-2. **Secret keys never reach the browser or GitHub.** Only `NEXT_PUBLIC_` variables may be public. The Supabase service-role key, Stripe secret key and any AI API keys live in `.env.local` (git-ignored) and in Vercel's environment settings.
+1. **The database enforces "only your own data"** on every table/collection: Row Level Security with a policy per table on Supabase/Postgres, Security Rules on Firebase, or (for databases without built-in rules) every query scoped to the logged-in user in server code with a test proving it. (Plain meaning: the database checks "is this your data?" on every request.) Without it, one user can read everyone's data.
+2. **Secret keys never reach the browser or GitHub.** Only `NEXT_PUBLIC_` variables may be public. Admin/service keys, payment secret keys and AI API keys live in `.env.local` (git-ignored) and in the chosen host's environment-variable settings.
 3. **`.env*` files are in `.gitignore` before the first save point.**
 4. **Every server action and API route checks who is logged in** before reading or writing data.
-5. **Paid AI API calls are rate-limited per user**, so a stranger can't run up a bill.
+5. **Anything billed per use (AI, SMS, email, maps) is rate-limited per user and has a spending cap** at the provider, so a stranger can't run up a bill.
 - Keep the compliance sections, but write them as a checklist the human can follow (privacy policy page, delete-my-account button, cookie notice only if needed), not as legal analysis. Say clearly: "this is not legal advice."
 - DSR endpoints: on the beginner stack these are "Download my data" and "Delete my account" buttons on a settings page.

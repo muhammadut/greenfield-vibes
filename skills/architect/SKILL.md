@@ -46,13 +46,14 @@ Dispatch the `greenfield-vibes:system-design-architect` agent with this prompt:
 > ```
 > # Your app, explained
 > ## What you're building (2-3 sentences)
-> ## How it works (an ASCII diagram: person → website → Supabase, with one-line labels)
+> ## How it works (an ASCII diagram: person → website (chosen host) → each chosen service, with one-line labels)
 > ## What's in version 1 (numbered list of "People can...")
 > ## What's saved for later
 > ## The tools it's built with (table: tool | what it does for you | cost)
 > ## What it costs to run (at 0 / 100 / 1,000 users)
 > ## How we keep people's data safe (3-6 bullets)
-> ## Accounts you'll need to create (in order, with when you'll need each one)
+> ## Where it runs and why (the chosen option from context.md's Infrastructure decision, one line on why it beat the others)
+> ## Accounts: what you have ✅ and what you'll create 🆕 (in order, with when you'll need each one)
 > ## Words you'll hear (glossary table, 8-15 terms)
 > ```
 >

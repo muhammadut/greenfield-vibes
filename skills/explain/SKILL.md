@@ -39,8 +39,8 @@ Example diagram style:
          │  opens the website
          ▼
   ┌─────────────────┐       ┌──────────────────┐
-  │  Your app       │ ────▶ │  Supabase        │
-  │  (on Vercel)    │ ◀──── │  (saved data,    │
+  │  Your app       │ ────▶ │  Your database   │
+  │  (on your host) │ ◀──── │  (saved data,    │
   │  pages, buttons │       │   logins)        │
   └─────────────────┘       └──────────────────┘
 ```

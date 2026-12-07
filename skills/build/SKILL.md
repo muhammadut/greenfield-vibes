@@ -37,9 +37,9 @@ Make a save point: `git add -A && git commit -m "Save point: before M{n} {name}"
 
 Follow "What Claude will do" for the milestone, using the plan (`architecture.md`, ADRs, `design-direction.md`, `data-architecture.md`, `security-privacy.md`) as the source of truth.
 
-- **Look up current docs before using a library API** (Context7 or the library's docs) for Next.js, Supabase, Stripe, shadcn. Libraries change fast.
-- **Security items from `security-privacy.md` are not optional**: Row Level Security on every Supabase table, secret keys only in `.env.local` and server code, a login check in every server action and API route.
-- **Database changes:** save the SQL as a file under `supabase/migrations/` (timestamped name) so it's kept in history. If the Supabase CLI isn't linked, walk the beginner through pasting it into the Supabase dashboard's SQL Editor and clicking **Run**, and explain what it does in one line first.
+- **Look up current docs before using a library or service API** (Context7 or the provider's docs) for Next.js, shadcn and every service in `## Infrastructure decision`. They change fast.
+- **Security items from `security-privacy.md` are not optional**: the database's "only your own data" rules on every table/collection, secret keys only in `.env.local` and server code, a login check in every server action and API route, spending caps on anything billed per use.
+- **Database changes:** save every change as a file in the project (SQL migrations with timestamped names, or the Security Rules file) so it's kept in history. Apply it with the provider's CLI if it's linked; otherwise walk the beginner through pasting it into the provider's dashboard (e.g. Supabase → SQL Editor → **Run**) and explain what it does in one line first.
 - Keep changes inside this milestone. If you notice something else that needs doing, add it to the roadmap's "Later ideas" instead of doing it.
 - Give a one-line progress note now and then ("Login page done, now the 'check your email' screen..."), not a commentary on every file.
 

@@ -7,7 +7,8 @@ greenfield-vibes is an add-on (a "plugin") for Claude Code. It walks you from "I
 ```
   YOUR APP'S JOURNEY
 
-  1. Describe your idea      ← you answer 10 easy questions
+  1. Describe your idea      ← ~15 easy questions, then we pick
+                               the cheapest way to run it
   2. Specialists study it    ← 9 AI experts, ~10 min, you relax
   3. Make the plan           ← one plan + small build steps
   4. Check the plan          ← two experts try to break it
@@ -73,7 +74,8 @@ The planning steps (`init`, `research`, `architect`, `review`, `scaffold`) are r
 |---|---|
 | greenfield-vibes | Free |
 | Claude Code | Your Claude subscription |
-| Hosting (Vercel), database and logins (Supabase), backup (GitHub) | Free tiers, enough for a first app with a few hundred users |
+| Hosting, database, logins | You choose during the interview: Claude compares 2-3 options (cheapest first, using accounts or credits you already have) with real current prices. Most first apps run free. |
+| Backup (GitHub) | Free |
 | Your own web address (like `myapp.com`) | Optional, about $10-20 a year |
 | Taking payments (Stripe) | Only if your app takes money; Stripe keeps a small cut of each payment |
 

@@ -8,7 +8,7 @@ user-invocable: true
 
 You are creating the actual app. The builder can't do any of this themselves, so **you run every command** (unlike the original greenfield scaffold, which only printed them). Narrate in short plain lines what each step is doing ("Downloading the building blocks... this takes a minute or two").
 
-The recipe is documented in the plugin's `templates/nextjs-supabase-vercel/README.md`. The Azure template is for advanced users only; use it only if `.vibes/plan/architecture.md` explicitly picked Azure, and warn that it's a stub.
+The recipe is documented in the plugin's `templates/nextjs-starter/README.md`. Whatever host and services the user picked in `.vibes/context.md` → `## Infrastructure decision`, the app itself is always a Next.js app built this way; host-specific settings are added in Step 5b. (The `azure-saas-container-apps` template is an enterprise stub; don't use it.)
 
 ## Step 0: Checks
 
@@ -64,6 +64,10 @@ Replace the default Next.js home page with a simple real one: the app's name, th
 4. Add a short `README.md` section at the top: what the app is, and "To run it: open a terminal in this folder and type `npm run dev`, then open http://localhost:3000".
 5. Run `npm run build`. It must pass. If it fails, fix it before going on (follow the `/greenfield-vibes:stuck` approach) and don't show the beginner the raw error unless they ask.
 
+## Step 5b: Settings for the chosen host
+
+Read the "Next.js settings for this host" section of `.vibes/research/cloud-architecture.md` and apply it (e.g. `output: 'standalone'` in `next.config`, an adapter package and its config file). If it says "none", skip. Re-run `npm run build` afterwards. List the services' environment variable **names** (no values) in `.env.example`, grouped by service.
+
 ## Step 6: First save point
 
 ```bash
@@ -84,7 +88,7 @@ If git asks for a name and email, ask the user what name to put on their work an
 ## Step 8: Record progress
 
 1. In `.vibes/plan/roadmap.md`, set M1's `Status:` to `DONE`.
-2. Write `.vibes/SCAFFOLD_COMPLETE` with the date and "nextjs-supabase-vercel".
+2. Write `.vibes/SCAFFOLD_COMPLETE` with the date and "nextjs-starter".
 3. Append to `.vibes/progress.md`: `- {date}: App created and running locally (M1 done). Save point made.`
 4. Commit these as part of a second save point: "Save point: progress notes updated".
 
@@ -102,4 +106,4 @@ If git asks for a name and email, ask the user what name to put on their work an
 - **Never overwrite the user's files.** Use `mv -n` and compare on conflict.
 - **No secrets in any committed file.** Real keys go in `.env.local` only.
 - **The build must pass** before the save point.
-- **Supabase, Stripe and deployment are not part of scaffold.** They're roadmap milestones, done by `/greenfield-vibes:build` and `/greenfield-vibes:ship` when the roadmap reaches them.
+- **Database, logins, payments and deployment are not part of scaffold.** They're roadmap milestones, done by `/greenfield-vibes:build` and `/greenfield-vibes:ship` when the roadmap reaches them.

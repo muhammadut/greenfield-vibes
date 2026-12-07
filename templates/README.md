@@ -1,6 +1,6 @@
 # Greenfield Templates
 
-Templates are the paved-road reference applications that `/greenfield-vibes:scaffold` builds from the plan. In greenfield-vibes the default is `nextjs-supabase-vercel`, which is a recipe (commands + steps) rather than a folder of files.
+Templates are the paved-road reference applications that `/greenfield-vibes:scaffold` builds from the plan. In greenfield-vibes the default is `nextjs-starter`, which is a recipe (commands + steps) rather than a folder of files.
 
 ## Structure of a template
 
@@ -24,7 +24,7 @@ Files outside `.hydrate/` are copied literally. Files inside `.hydrate/` are tem
 
 | Name | Status | Description |
 |---|---|---|
-| `nextjs-supabase-vercel` | **default (greenfield-vibes)** | Beginner stack built with the official starter CLIs: Next.js + Tailwind + shadcn/ui, Supabase, Vercel, GitHub. Recipe-based: no stale copied files. |
+| `nextjs-starter` | **default (greenfield-vibes)** | Next.js + Tailwind + shadcn/ui built with the official starter CLIs, for any host. Services come from the user's Infrastructure decision. Recipe-based: no stale copied files. |
 | `azure-saas-container-apps` | **stub, advanced only** | Azure Container Apps SaaS with Bicep + AVM, GitHub Actions OIDC, Postgres Flexible Server, App Insights + OTel, Entra External ID, PIPEDA/Law 25 compliance scaffolding, shadcn/ui design system |
 
 ## Adding a template

@@ -146,8 +146,10 @@ Before any other section, write:
 **Words you'll hear:** <2-5 terms from this report with a one-line plain meaning each>
 ```
 
-### 2. Default to the beginner stack
-Unless `.vibes/context.md` says otherwise, assume this stack and design around it:
+### 2. Use the infrastructure the user picked
+Read `## Infrastructure decision` and `## Available infrastructure` in `.vibes/context.md`. That decision was made with the user after weighing cost, friction and what they already have: design around those exact services. If a service there can't do something the app needs, don't silently swap it; flag it under your open questions with the cheapest fix.
+
+If (and only if) that section is missing, fall back to this default stack:
 
 | Job | Default | Plain meaning |
 |---|---|---|
@@ -158,7 +160,7 @@ Unless `.vibes/context.md` says otherwise, assume this stack and design around i
 | Code backup + history | Git + GitHub | Save points and an online backup of the code |
 | Payments (only if needed) | Stripe Checkout | Taking money without handling card numbers yourself |
 
-Only recommend something outside this list when the project genuinely cannot work without it, and say why in the plain-English section.
+Only recommend something outside the chosen services when the project genuinely cannot work without it, and say why in the plain-English section. Name services by what the user picked (e.g. "Azure Database for PostgreSQL" or "Firestore"), not by the defaults above.
 
 ### 3. Size everything for one beginner, not a team
 - Prefer free tiers and managed services. Every paid item needs a dollar amount and a reason.
@@ -167,8 +169,9 @@ Only recommend something outside this list when the project genuinely cannot wor
 - Never ask the human to make a technical choice. Make it, explain it in one line, and move on.
 
 ### Platform / SRE: beginner overrides
-- **Dev environment**: no dev containers or Docker. The dev loop is `npm run dev` and opening `http://localhost:3000`. Required tools: Node.js LTS, Git, GitHub CLI (`gh`). That's it.
-- **CI/CD**: one GitHub Actions workflow running `npm ci`, `npm run lint`, `npm run build` and the test command on every push. Deploys happen through Vercel's GitHub integration (every push gets a preview link; `main` goes live). Mark SAST, SBOM, cosign, SLSA and manual approvals as LATER.
-- **Observability**: Vercel's built-in logs + Vercel Analytics, and an error tracker on its free tier (Sentry) only if the app has logged-in users. Mark OpenTelemetry, Log Analytics and custom alerts as LATER.
-- **SLOs**: one plain target only, e.g. "pages load in under 2 seconds and the site is up". No error budgets.
-- **Rollback**: explain Vercel "Instant Rollback" in plain words. That is the beginner's rollback plan.
+- **Dev environment**: no dev containers or Docker. The dev loop is `npm run dev` and opening `http://localhost:3000`. Required tools: Node.js LTS, Git, GitHub CLI (`gh`), plus the CLI of the chosen host only if its deploy path needs one.
+- **CI/CD**: one GitHub Actions workflow running `npm ci`, `npm run lint`, `npm run build` and the test command on every push. Deploys use the chosen host's git integration where it exists (push → preview link; `main` → live); otherwise one deploy workflow using the host's official GitHub Action with OIDC/short-lived credentials where offered. Mark SAST, SBOM, cosign, SLSA and manual approvals as LATER.
+- **Observability**: the host's built-in logs and analytics, plus a free-tier error tracker (e.g. Sentry) only if the app has logged-in users or takes money. Mark OpenTelemetry pipelines and custom alerting as LATER, except: if `Production needs` says business-critical, add a free uptime monitor that emails the owner.
+- **SLOs**: one plain target matched to the downtime answer, e.g. "pages load in under 2 seconds and it's up during business hours". No error budgets.
+- **Rollback**: the chosen host's one-click or one-command rollback, explained in plain words. That is the beginner's rollback plan.
+- **Backups**: say whether the chosen database's plan includes backups; if not, and data matters, add the cheapest way to get them.

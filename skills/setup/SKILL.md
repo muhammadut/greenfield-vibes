@@ -20,6 +20,8 @@ Your friend's computer needs three free tools. Check each one, explain what it i
 
 Work out the operating system first (`uname -s`, or `$env:OS` on PowerShell): Windows, macOS or Linux.
 
+Also, if `.vibes/context.md` has an `## Infrastructure decision` whose going-live path needs a host CLI (e.g. `az`, `firebase`, `wrangler`, `netlify`, `vercel`, `aws`), check that one too. Don't install host CLIs the plan doesn't need.
+
 Show a table: ✅ ready / ❌ missing / ⚠️ too old.
 
 ## Step 2: Install what's missing, one at a time

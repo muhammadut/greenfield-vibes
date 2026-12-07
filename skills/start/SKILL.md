@@ -35,7 +35,8 @@ First time (no `.vibes/` yet), show the whole journey once:
 ```
   YOUR APP'S JOURNEY
 
-  1. Describe your idea      ← you answer 10 easy questions
+  1. Describe your idea      ← ~15 easy questions, then we pick
+                               the cheapest way to run it
   2. Specialists study it    ← 9 AI experts, ~10 min, you relax
   3. Make the plan           ← one plan + small build steps
   4. Check the plan          ← two experts try to break it

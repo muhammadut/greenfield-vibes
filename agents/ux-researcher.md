@@ -94,8 +94,10 @@ Before any other section, write:
 **Words you'll hear:** <2-5 terms from this report with a one-line plain meaning each>
 ```
 
-### 2. Default to the beginner stack
-Unless `.vibes/context.md` says otherwise, assume this stack and design around it:
+### 2. Use the infrastructure the user picked
+Read `## Infrastructure decision` and `## Available infrastructure` in `.vibes/context.md`. That decision was made with the user after weighing cost, friction and what they already have: design around those exact services. If a service there can't do something the app needs, don't silently swap it; flag it under your open questions with the cheapest fix.
+
+If (and only if) that section is missing, fall back to this default stack:
 
 | Job | Default | Plain meaning |
 |---|---|---|
@@ -106,7 +108,7 @@ Unless `.vibes/context.md` says otherwise, assume this stack and design around i
 | Code backup + history | Git + GitHub | Save points and an online backup of the code |
 | Payments (only if needed) | Stripe Checkout | Taking money without handling card numbers yourself |
 
-Only recommend something outside this list when the project genuinely cannot work without it, and say why in the plain-English section.
+Only recommend something outside the chosen services when the project genuinely cannot work without it, and say why in the plain-English section. Name services by what the user picked (e.g. "Azure Database for PostgreSQL" or "Firestore"), not by the defaults above.
 
 ### 3. Size everything for one beginner, not a team
 - Prefer free tiers and managed services. Every paid item needs a dollar amount and a reason.
