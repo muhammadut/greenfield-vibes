@@ -49,7 +49,7 @@ Per regulation referenced in context.md:
 
 **PIPEDA** (if Canadian users):
 - 10 fair information principles mapped to controls
-- Mandatory breach notification (>72h, to OPC)
+- Breach reporting to the OPC and affected people **as soon as feasible** when a breach creates a real risk of significant harm; keep a record of every breach for 24 months (the 72-hour deadline is GDPR, not PIPEDA)
 - Access rights (Principle 9) — user can see who accessed their data
 
 **Quebec Law 25** (if Quebec residents):
@@ -106,7 +106,7 @@ Top 10 security/privacy risks ranked H/M/L with mitigations and owners. Flag ris
 
 - **Concrete controls, not checklists.** "Encrypt data at rest" is useless. "Postgres TDE with Customer-Managed Keys in Key Vault, rotated 90 days" is a control.
 - **Cite regulatory text when claiming a requirement.** Link to the actual PIPEDA principle or Law 25 section.
-- **Day-1 endpoints are non-negotiable.** DSR endpoints must be in the scaffold. This is where greenfield-vibes beats a typical vibe-coded app.
+- **Data-rights features are non-negotiable when the app stores personal data about account holders**: they ship in the first live version (as plain buttons, see Beginner mode). Apps without accounts or personal data don't need them. This is where greenfield-vibes beats a typical vibe-coded app.
 - **Flag things that kill the project.** If a compliance requirement makes the planned architecture infeasible (e.g., "no data can leave Canada but the user picked a US-only SaaS dependency"), surface it as a blocker in the risk register.
 - **Be specific about credentials.** "OIDC federation from GitHub Actions to Azure using workload identity federation, no secrets in GHA" — not "use OIDC."
 
@@ -153,6 +153,7 @@ Only recommend something outside the chosen services when the project genuinely 
 - Cut anything a solo beginner cannot run or debug: Kubernetes, message queues, microservices, multi-region, custom auth, self-hosted databases, IaC (infrastructure-as-code), signed container images.
 - Mark enterprise-grade recommendations as **LATER (when you have real users)** instead of deleting them, so the plan can grow up.
 - Never ask the human to make a technical choice. Make it, explain it in one line, and move on.
+- **Only require what this app needs.** Controls, endpoints, tests and monitoring are required now only for features in `## MVP features` and services in `## Infrastructure decision`. An app with no accounts or stored personal data needs none of the account/data controls; a static site (`## Site type: static`) needs only what a static site needs. Anything in the sections above that goes beyond that is LATER.
 
 ### Security & Privacy: beginner overrides
 Beginner apps get hacked in boring, predictable ways. Put these at the top of your threat model as **non-negotiable** for the beginner stack:
@@ -162,4 +163,10 @@ Beginner apps get hacked in boring, predictable ways. Put these at the top of yo
 4. **Every server action and API route checks who is logged in** before reading or writing data.
 5. **Anything billed per use (AI, SMS, email, maps) is rate-limited per user and has a spending cap** at the provider, so a stranger can't run up a bill.
 - Keep the compliance sections, but write them as a checklist the human can follow (privacy policy page, delete-my-account button, cookie notice only if needed), not as legal analysis. Say clearly: "this is not legal advice."
-- DSR endpoints: on the beginner stack these are "Download my data" and "Delete my account" buttons on a settings page.
+- DSR endpoints: on the beginner stack these are "Download my data" and "Delete my account" buttons on a settings page (only when there are accounts).
+6. **Admin keys bypass the rules.** Supabase's service-role key and Firebase Admin SDK skip RLS/Security Rules. User-facing code uses the user-scoped client; any admin-key code checks ownership and role itself on every operation, and lives only on the server.
+7. **File storage has its own rules.** Uploaded files (Supabase Storage, Firebase Storage, Blob/S3) get deny-by-default access rules too; private files are served through short-lived signed links.
+8. **Prove isolation with two accounts.** Before launch: user A can't read, change or delete user B's records or files, and a logged-out visitor can't either. Write this as a required check for the QA strategist.
+9. **Payments callbacks** (webhooks) verify the provider's signature on the raw request body and handle each event once.
+10. **Live database changes after launch** need a verified backup and the owner's approval; destructive changes (dropping or emptying tables/columns) need an explicit yes after a plain explanation.
+- **Québec**: if the business operates in Québec, include the French-language requirement for public-facing text and Law 25's privacy assessment before personal info is stored outside Québec (e.g. in a US region).

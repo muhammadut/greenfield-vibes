@@ -1,57 +1,60 @@
 ---
 name: research
-description: Dispatch the 9 specialist planning agents in parallel to produce research artifacts. Each agent reads .vibes/context.md and writes to .vibes/research/. Run after /greenfield-vibes:init.
+description: Run the specialist planning agents: product-strategist first, then the rest in parallel (Light tier: 5 agents for simple/static apps; Full tier: all 9). Each reads .vibes/context.md and writes .vibes/research/; re-runs redo only missing or stale reports. Writes RESEARCH_COMPLETE. Run after /greenfield-vibes:init is COMPLETE.
 user-invocable: true
 ---
 
 # /greenfield-vibes:research
 
-You are the research orchestrator. Your job is to dispatch the 9 specialist agents in parallel, wait for them to complete, and report back a concise status.
+You are the research orchestrator. Your job is to run the specialist agents in two waves, wait for them to complete, and report back a concise status.
 
 
 > **Agent names:** always dispatch the `greenfield-vibes:` agents (e.g. `greenfield-vibes:product-strategist`). Never use `greenfield:` agents if they are also installed: they belong to the original plugin, have no beginner mode, and write to `.greenfield/`.
 
 ## Prerequisites
 
-1. Verify `.vibes/context.md` exists. If it doesn't, tell the user to run `/greenfield-vibes:init` first and stop.
-2. Verify `.vibes/research/` directory exists (create if not).
-3. Verify `.vibes/assets/` exists (create if not — it may be empty, that's fine).
+1. `.vibes/context.md` exists **and its first line is `Init status: COMPLETE`**. Otherwise: "We haven't finished describing your app yet. Let's do that first." and follow `/greenfield-vibes:init` (it resumes where it stopped). Never research a half-finished description.
+2. Create `.vibes/research/` and `.vibes/assets/` if missing.
+3. If `.vibes/research/RESEARCH_COMPLETE` exists and context.md hasn't changed since (compare dates), say research is already done and point to `/greenfield-vibes:architect`, unless they ask to redo it.
+
+## Pick the research tier
+
+| Tier | When | Agents |
+|---|---|---|
+| **Light** | `## Site type` is `static`, or the app keeps no personal data, takes no money and has no logins | product-strategist, then design-director, ux-researcher, cloud-architect, qa-test-strategist |
+| **Full** | everything else | product-strategist, then the other 8 |
+
+Tell the user which tier and why in one line. Each specialist run uses Claude usage; say so once ("this uses a fair bit of your Claude usage, about as much as a long conversation per specialist").
 
 ## Dispatch plan
 
-Dispatch all 9 agents in parallel using the Task tool. Each agent is invoked by name with a prompt that:
-- Tells it the project root it's working in
-- Reminds it of its input files (`.vibes/context.md` and any earlier research)
-- Tells it where to write its output
-- Passes any relevant instructions from context.md
+**Wave 1: product-strategist alone.** Every other specialist reads its report, so it must exist first:
+- `greenfield-vibes:product-strategist` → `.vibes/research/product-strategy.md`
 
-**Important:** All 9 agents run in parallel in the SAME call — send one message containing 9 `Task` / agent invocations. Do not sequence them.
+**Wave 2: the rest of the tier, in parallel** (one message, one agent call each), only after wave 1's file exists:
+- `greenfield-vibes:system-design-architect` → `.vibes/research/system-design.md`
+- `greenfield-vibes:ux-researcher` → `.vibes/research/ux-plan.md`
+- `greenfield-vibes:design-director` → `.vibes/research/design-direction.md`
+- `greenfield-vibes:security-privacy-architect` → `.vibes/research/security-privacy.md`
+- `greenfield-vibes:data-architect` → `.vibes/research/data-architecture.md`
+- `greenfield-vibes:cloud-architect` → `.vibes/research/cloud-architecture.md`
+- `greenfield-vibes:platform-sre` → `.vibes/research/platform-sre.md`
+- `greenfield-vibes:qa-test-strategist` → `.vibes/research/test-strategy.md`
 
-The 9 agents, in no particular order:
-1. `greenfield-vibes:product-strategist` → writes `.vibes/research/product-strategy.md`
-2. `greenfield-vibes:system-design-architect` → writes `.vibes/research/system-design.md`
-3. `greenfield-vibes:ux-researcher` → writes `.vibes/research/ux-plan.md`
-4. `greenfield-vibes:design-director` → writes `.vibes/research/design-direction.md`
-5. `greenfield-vibes:security-privacy-architect` → writes `.vibes/research/security-privacy.md`
-6. `greenfield-vibes:data-architect` → writes `.vibes/research/data-architecture.md`
-7. `greenfield-vibes:cloud-architect` → writes `.vibes/research/cloud-architecture.md`
-8. `greenfield-vibes:platform-sre` → writes `.vibes/research/platform-sre.md`
-9. `greenfield-vibes:qa-test-strategist` → writes `.vibes/research/test-strategy.md`
+Each prompt tells the agent: the project root; its inputs (`.vibes/context.md`, `.vibes/research/product-strategy.md`, anything in `.vibes/assets/`); its output path; and: "The builder is a total beginner (see `## Builder experience` in context.md). Follow the Beginner mode section of your instructions: start your report with `## In plain English`, design around `## Infrastructure decision`, and require only the controls and checks needed for the features and services this app actually has. This is the {Light|Full} research tier." End with: "Return a summary under 250 words. Do not quote the full report back."
 
-Each prompt must also say: "The builder is a total beginner (see `## Builder experience` in context.md). Follow the Beginner mode section of your instructions: start your report with `## In plain English` and default to the beginner stack."
-
-Each prompt should end with: "Return a summary under 250 words. Do not quote the full report back — the main orchestrator will read the file directly."
+**Re-runs:** only dispatch agents whose report is missing, empty, or older than `context.md`. Keep the others.
 
 ## While agents run
 
 Tell the user:
-> "Nine specialist AI agents are now studying your app at the same time, each from a different angle: what to build first, how people move through it, how it looks, how to keep data safe, where data is stored, where it's hosted, how to keep it running, how to test it, and how the pieces fit. This takes about 5-10 minutes. You don't need to do anything. I'll tell you when they're done."
+> "The product specialist is working out what version 1 must do. Then {N} more specialists study your app at the same time, each from a different angle (how it looks, how people move through it, keeping data safe, where it runs, how we'll check it works...). This takes about 5-15 minutes. You don't need to do anything. I'll tell you when they're done."
 
 Do not poll. The harness will notify you when each completes.
 
 ## After all agents complete
 
-1. List the files in `.vibes/research/` to verify all 9 reports exist.
+1. Verify every report for the tier exists and starts with `## In plain English`. Re-dispatch any that are missing (once). Then write `.vibes/research/RESEARCH_COMPLETE` with the date, the tier, and the list of reports.
 2. Read the `## In plain English` section at the top of each report (only that section) and print one table, one row per specialist, in beginner words:
 
 ```
@@ -68,15 +71,15 @@ Do not poll. The harness will notify you when each completes.
 
 4. If two specialists disagree, say it in one plain line (e.g. "The hosting and data specialists picked different places to store photos. The next step settles it.").
 
-5. Append a line to `.vibes/progress.md` (create it if missing): `- {date}: Research done (9/9 specialists).`
+5. Append a line to `.vibes/progress.md` (create it if missing): `- {date}: Research done ({tier} tier, {N} specialists).`
 
 6. Tell the user:
-> "Research done. Next step: type **/greenfield-vibes:architect**. It merges the nine reports into one plan, then cuts it into small build steps you can check yourself."
+> "Research done. Next step: type **/greenfield-vibes:architect**. It merges the specialists' reports into one plan, then cuts it into small build steps you can check yourself."
 
 ## Constraints
 
-- **Parallel, not sequential.** All 9 agents dispatched in one message with multiple tool calls.
+- **Two waves.** Product strategist first; the rest in one parallel message.
 - **Do not summarize the reports beyond the one-line table.** The beginner needs the gist, not the detail.
 - **Report conflicts.** If two agents contradict each other, surface it; don't hide it.
-- **Idempotent.** Re-running `/greenfield-vibes:research` should overwrite the files in `.vibes/research/`, not append.
+- **Idempotent.** A re-run redoes only missing, empty or stale reports, overwriting (never appending), then rewrites `RESEARCH_COMPLETE`.
 - **Respect user stop.** If the user interrupts, report which agents completed and which didn't.

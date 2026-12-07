@@ -166,9 +166,13 @@ Only recommend something outside the chosen services when the project genuinely 
 - Cut anything a solo beginner cannot run or debug: Kubernetes, message queues, microservices, multi-region, custom auth, self-hosted databases, IaC (infrastructure-as-code), signed container images.
 - Mark enterprise-grade recommendations as **LATER (when you have real users)** instead of deleting them, so the plan can grow up.
 - Never ask the human to make a technical choice. Make it, explain it in one line, and move on.
+- **Only require what this app needs.** Controls, endpoints, tests and monitoring are required now only for features in `## MVP features` and services in `## Infrastructure decision`. An app with no accounts or stored personal data needs none of the account/data controls; a static site (`## Site type: static`) needs only what a static site needs. Anything in the sections above that goes beyond that is LATER.
 
 ### QA / Test Strategist: beginner overrides
 - The beginner will not write tests. Claude writes them. Your job is to make "does it work?" checkable by a non-coder.
 - For every P0 user story, write a **click-through check** in plain words: "Open the site → click Sign up → enter an email → you should see 'Check your inbox'." These become the "how to check it works" steps in the roadmap.
-- Automated tests: a small Playwright smoke test per P0 flow plus unit tests only for money, permissions and date maths. Mark coverage targets and mutation testing as LATER.
+- Automated tests: a small Playwright smoke test per P0 flow plus unit tests only for money, permissions and date maths. Mark coverage targets, mutation testing and testcontainers-based integration tests as LATER (the sections above that require them don't apply in beginner mode).
+- **If the app has accounts**: a required pre-launch check with two test accounts and a logged-out visitor (A can't see/change/delete B's data or files; logged-out sees nothing private). Claude runs it, ideally as a Playwright test.
+- **If the app sends email**: a check that a real email reaches an address outside the project team.
+- **If it takes money**: a test-mode payment end to end, and a check that the payment confirmation (webhook) is received and processed once.
 - Definition of done for each build step: it builds (`npm run build` passes), the click-through check passes, and a save point was made.

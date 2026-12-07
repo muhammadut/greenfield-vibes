@@ -112,3 +112,4 @@ Only recommend something outside the chosen services when the project genuinely 
 - Cut anything a solo beginner cannot run or debug: Kubernetes, message queues, microservices, multi-region, custom auth, self-hosted databases, IaC (infrastructure-as-code), signed container images.
 - Mark enterprise-grade recommendations as **LATER (when you have real users)** instead of deleting them, so the plan can grow up.
 - Never ask the human to make a technical choice. Make it, explain it in one line, and move on.
+- **Only require what this app needs.** Controls, endpoints, tests and monitoring are required now only for features in `## MVP features` and services in `## Infrastructure decision`. An app with no accounts or stored personal data needs none of the account/data controls; a static site (`## Site type: static`) needs only what a static site needs. Anything in the sections above that goes beyond that is LATER.

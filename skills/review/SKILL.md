@@ -30,6 +30,14 @@ Invoke both agents in parallel (single message, two Task calls):
 > - **Risks** — things that are acceptable now but will bite in 6 months (flagged so the user can decide)
 > - **Approved** — things the plan got right (reinforce good decisions)
 >
+> Every finding goes in one table at the top of the file, so it can be tracked and re-checked:
+> ```
+> | ID | Severity | State | Finding | Fix |
+> |---|---|---|---|---|
+> | S-1 | BLOCKER | OPEN | ... | ... |
+> ```
+> Severity is BLOCKER, GAP or RISK. State starts as OPEN. Only require controls for features and services this app actually has (an app with no accounts needs no account-deletion flow).
+>
 > Be specific. Cite ADR numbers, module names, file paths. Quote the regulation or standard when claiming a requirement.
 >
 > Return a summary under 300 words with just the Blockers + Gaps counts and top 3 of each.
@@ -44,6 +52,14 @@ Invoke both agents in parallel (single message, two Task calls):
 > - **DoD gaps** — places where the definition-of-done can't be enforced (e.g., no a11y tool for a chosen framework)
 > - **Approved** — things the plan got right
 >
+> Every finding goes in one table at the top of the file, so it can be tracked and re-checked:
+> ```
+> | ID | Severity | State | Finding | Fix |
+> |---|---|---|---|---|
+> | T-1 | BLOCKER | OPEN | ... | ... |
+> ```
+> Severity is BLOCKER, GAP or RISK. State starts as OPEN. Only require controls for features and services this app actually has (an app with no accounts needs no account-deletion flow).
+>
 > Return a summary under 300 words with counts and top issues.
 
 ## After review
@@ -52,8 +68,9 @@ Invoke both agents in parallel (single message, two Task calls):
 
 2. **The builder can't fix technical problems, so you do.** For every blocker and every gap:
    - If it needs a decision only the human can make (e.g. "should kids be allowed to sign up?"), ask it in plain English, one at a time, recommended answer first.
-   - Otherwise, fix it yourself: dispatch `greenfield-vibes:system-design-architect` with "REVISION mode: update the affected ADRs, `architecture.md`, `module-manifest.yaml` and `PLAN-FOR-HUMANS.md` to resolve these review findings: <list>. Do not change anything else." Then dispatch `greenfield-vibes:roadmap-coach` to update `roadmap.md` (security fixes usually become their own milestone).
-   - Mark each finding in the review file as `RESOLVED: <how>`.
+   - Otherwise, fix it yourself: dispatch `greenfield-vibes:system-design-architect` with "REVISION mode: resolve these review findings: <IDs + text>, plus these user answers: <answers>." Then dispatch `greenfield-vibes:roadmap-coach` to update `roadmap.md`, preserving IDs and statuses (security fixes usually become their own milestone).
+   - In the review file, set each finding's State to `RESOLVED` and put how in the Fix column (or `ACCEPTED-RISK` if the user explicitly accepted it after a plain explanation).
+   - Mark answered items in `.vibes/plan/open-questions.md` as `RESOLVED`.
 
 3. Re-run only the reviewer whose blockers you fixed, to confirm. Stop after two rounds; if a blocker survives, explain it plainly and ask the user whether to continue with it written down as a known risk.
 
@@ -72,9 +89,10 @@ What changed in your plan:
 - <one bullet per fix, plain English, e.g. "Added a step to make sure people only see their own bookings">
 ```
 
-5. Append to `.vibes/progress.md`: `- {date}: Plan checked ({N} fixes).`
+5. **Write `.vibes/review/REVIEW_COMPLETE`** (date + counts) only when: both review files exist; no finding is `OPEN` with severity BLOCKER (GAPs are fixed or ACCEPTED-RISK); and no question in `open-questions.md` is unresolved. Scaffold, start, status and ship all check this file. Architect deletes it whenever the plan is regenerated.
+6. Append to `.vibes/progress.md`: `- {date}: Plan checked ({N} fixes).`
 
-6. When nothing blocks:
+7. When `REVIEW_COMPLETE` is written:
 > "Your plan passed its check. Next step: type **/greenfield-vibes:scaffold**. I'll check your computer has the right tools, then create the actual app and open it in your browser."
 
 ## Constraints

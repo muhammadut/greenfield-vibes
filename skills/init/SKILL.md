@@ -19,7 +19,9 @@ The order matters. Functionality decides infrastructure, not the other way round
 ## Step 1: Check current state
 
 Check whether `.vibes/context.md` exists.
-- **Yes**: say "You've already started describing your app. Do you want to (1) keep going where we left off, (2) change one answer, or (3) start over?" Wait. To resume, find the first section still marked `(not answered yet)` and continue from that question.
+- **Yes**: read its first line, `Init status:`.
+  - `IN PROGRESS (next: Q<n>)` or `IN PROGRESS (next: PROPOSAL)`: "You're part-way through describing your app. Shall we carry on from where we stopped?" Then continue from exactly that point.
+  - `COMPLETE`: "You've already described your app. Do you want to (1) change an answer, or (2) start over?" Changing anything in Parts 2-4 means redoing Step 3. Changing anything at all after research has run: tell them the specialists will need to re-run (`/greenfield-vibes:research`), delete `.vibes/review/REVIEW_COMPLETE` if present, and set `Init status: IN PROGRESS (next: READBACK)` until they confirm the read-back again.
 - **No**: create the folders, quietly (don't explain folders unless asked):
 
 ```
@@ -39,7 +41,7 @@ You can also drop a text file with links to websites you like.
 The design specialist looks at everything in this folder.
 ```
 
-Write the context.md skeleton from Step 4 straight away with every section set to `(not answered yet)`, so answers can be saved as you go.
+Write the context.md skeleton from Step 4 straight away with every section set to `(not answered yet)` and the first line `Init status: IN PROGRESS (next: Q1)`, so answers can be saved as you go.
 
 ## Step 2: The interview
 
@@ -48,14 +50,14 @@ Rules:
 - Each question comes with **2-4 example answers** (or a tick-list) so they're never staring at a blank.
 - If an answer is fuzzy, ask **one** gentle follow-up, then move on. Don't interrogate.
 - If they say "I don't know", pick a sensible default, tell them in one line what you picked, and move on.
-- After each answer, save it to its section in `.vibes/context.md` straight away.
+- After each answer, save it to its section in `.vibes/context.md` straight away **and** update the first line to the next step, e.g. `Init status: IN PROGRESS (next: Q6)`. (Other skills refuse to continue until it says `COMPLETE`.)
 - Show where they are: "**Part 2 of 4: How it works** (question 5 of 15)".
 - **Skip questions the answers already cover.** E.g. if Q1 says "just for me", don't ask how many users.
 - **Never ask about infrastructure before Part 4**, even if they bring it up. Note what they said and say "Good to know, we'll get to that at the end."
 
 ### Part 1 of 4: The idea
 
-1. **What do you want to make?** Describe it like you'd tell a friend.
+1. **What do you want to make?** Describe it like you'd tell a friend. And does it have a name yet? (A working name is fine; we can change it.)
    _e.g. "an app where my yoga students book classes" / "a site that tracks which board games my group owns" / "a tool that turns my recipe photos into a shopping list"._
 2. **Who's going to use it, and why would they bother?** What do they do today instead?
    _e.g. "my 40 students; today they text me and I lose track" / "just me; I use a messy spreadsheet"._
@@ -67,11 +69,11 @@ Rules:
    _no, anyone can use it / yes, everyone logs in / only I log in, to manage things / some people have special powers (e.g. staff vs customers)._
 5. **What will the app keep (remember) between visits?** Tick all that fit:
    _lists of things (bookings, items, posts), names, emails, phone numbers, addresses, photos or files, payment info, health info, info about kids under 16, nothing._
-   Follow-up if anything personal: "Where do most of your users live?" _(e.g. Canada, Quebec specifically, the US, Europe, everywhere)_
+   Follow-up if anything personal, or if it's a business: "Where is your business or organisation based, and where do most of your users live?" _(e.g. "studio in Montréal, students in Québec" / "just me in Ontario" / "users everywhere")_
 6. **Will it take money?** _no / one-off payments / monthly subscriptions / maybe later._
 7. **Does it need any of these extras?** Tick all that fit (each one changes what it costs and how it's built):
    _sends emails (e.g. confirmations) · sends text messages · people upload photos/files · AI features (chat, summarising, reading images) · maps or locations · booking times / calendars · reminders or notifications · an admin page just for you · search · live chat or real-time updates · connects to another app you use (Google Sheets, Shopify, Instagram, ...) · none of these._
-   For each ticked extra, one follow-up only if it matters for cost: e.g. AI → "roughly how often? a few times a day / every visit"; files → "photos or big files like videos?"
+   For each ticked extra, one follow-up only if it matters for cost: AI → "how often, and on how much? e.g. one short note per visit / a 20-page PDF a few times a day"; files → "photos, PDFs, or big files like videos? roughly how big?"; texts → "how many a month?"
 8. **List the things people can do in it.** Start each with "People can...". Don't worry about the order.
    Then help them trim: "Which of these could wait until after it's live?" Mark those as LATER. Keep the first version to the smallest set that delivers the day-one must-have.
 
@@ -87,33 +89,28 @@ Rules:
 
 ### Part 4 of 4: What you already have
 
-Before asking, **quietly check what's already set up on this computer** (read-only; ignore commands that aren't installed or fail):
+Before asking, say: "I'll quickly check which services this computer is already logged in to. It only finds yes/no; nothing private is read or saved." Then run the plugin's detector **and nothing else** (don't run the individual CLIs yourself, because their raw output can contain account IDs and emails):
 
-| Check | Means |
-|---|---|
-| `gh auth status` | Logged in to GitHub |
-| `vercel whoami` | Logged in to Vercel |
-| `netlify status` | Logged in to Netlify |
-| `supabase projects list` | Logged in to Supabase |
-| `firebase login:list` | Logged in to Firebase / Google |
-| `gcloud auth list` | Logged in to Google Cloud |
-| `az account show` | Logged in to Microsoft Azure |
-| `aws sts get-caller-identity` | Logged in to AWS |
-| `wrangler whoami` | Logged in to Cloudflare |
+```bash
+bash "<this skill's folder>/detect-accounts.sh"
+```
 
-Note only **which services are logged in**. Never write emails, account IDs, subscription IDs or keys into any file.
+It prints one line per service: `github: yes|no|not-installed`, etc. Use only those words. Never write emails, account IDs, subscription IDs or keys into any file.
 
 14. **Which of these do you already have an account with, or access to through work or school?** Tick all that fit. ("Already logged in on this computer: {detected list}", if any.)
     _GitHub · Vercel · Netlify · Supabase · Firebase / Google Cloud · Microsoft Azure · Amazon Web Services (AWS) · Cloudflare · a web address (domain) you own, and where you bought it · Stripe · Google Workspace or Microsoft 365 (work email) · an AI service (OpenAI, Anthropic/Claude, Google Gemini) with an API key · none of these, that's fine._
 15. **Any free credits or rules I should know about?**
     _e.g. "I have $1,000 of Azure credits from a startup program" / "my work says it has to be on Azure" / "the data has to stay in Canada" / "my school gives me AWS" / "no, nothing"._
+    Follow-ups only when relevant:
+    - Credits: "Roughly how much, and when do they run out? Are they yours, or your employer's?"
+    - Work or school rule: "Will your organisation give you access to their account, or do you set up your own? Do people sign in with their work accounts? Does the code have to live somewhere specific (e.g. your company's GitHub or Azure DevOps)? Who at work approves this?" If they don't know, record "unknown: confirm with <who>" and make it an open question; don't guess.
 
 ## Step 3: Propose how to run it
 
 Now you know what the app needs and what they have. Read `stack-options.md` in this skill's folder and follow it to build **2-3 options**:
 
 1. Work out the **needs list** from Parts 2-3: hosting, database, logins, file storage, email, payments, AI, and so on. Only include what the app actually needs.
-2. Apply the decision rules in `stack-options.md` in order: hard requirements first, then cheapest that covers the needs at the expected scale, then least friction (fewest new accounts, git-push deploys), then reuse what they have.
+2. Apply the decision rules in `stack-options.md` in order: hard requirements first, must cover every need within budget, then **rank by cost at the expected scale** (after credits), with friction breaking near-ties, then reuse what they have. Show **1-3 options**: only show options that genuinely work. If nothing fits the budget or rules, say so plainly and offer the smallest change that makes it fit (e.g. "drop text messages from version 1", "$5/month more").
 3. **Check current prices and free-tier limits** with a quick web search for any provider you're about to put a number on. Free tiers change often; never quote from memory. Write the date you checked.
 4. Present it like this (recommended option first, plain English, no more than 3 options):
 
@@ -130,6 +127,8 @@ Now you know what the app needs and what they have. Read `stack-options.md` in t
 > | **Good to know** | Free database pauses after a week with no visitors | Credits expire {date} | ... |
 >
 > **Why A:** {one or two sentences: cheapest + fewest steps + why it beats using what they have, or why it uses what they have}.
+> **What could cost money:** {every pay-per-use item and how it's capped, e.g. "AI summaries: capped inside the app at $15/month, then it shows 'monthly limit reached'". Alerts alone are not caps.}
+> **Before real users can log in or get emails:** {if logins use email links or the app sends email: a web address you own (~$10-20/year) to send from. Say so here, not at launch.}
 > Pick A, B or C, or say "you pick".
 
 5. If they ask a question about an option, answer it in plain words and re-offer the choice. If they pick a non-recommended option, accept it; mention the main trade-off once, without arguing.
@@ -139,9 +138,20 @@ Now you know what the app needs and what they have. Read `stack-options.md` in t
 Write `.vibes/context.md` with **exactly** these section headers (the agents look for them by name). Their words where it says so; your translation where it says so.
 
 ```markdown
+Init status: {IN PROGRESS (next: Q<n> | PROPOSAL | READBACK) | COMPLETE}
+
 # Project Context
 
 > Captured by /greenfield-vibes:init on {today's date}
+
+## App name
+{working name from Q1, or a short descriptive one you suggest}
+
+## One-line pitch
+{one sentence a visitor would understand, e.g. "Book your next yoga class in 10 seconds"}
+
+## Site type
+{"static" if the needs list is only hosting (no logins, nothing saved); otherwise "app"}
 
 ## Builder experience
 Total beginner: no coding knowledge. Claude writes all code. Every plan, step and message must be in plain English, and every check must be doable by clicking around the app.
@@ -162,7 +172,7 @@ Total beginner: no coding knowledge. Claude writes all code. Every plan, step an
 {Q4 → "No accounts" / "Everyone logs in" / "Admin-only login" / "Roles: <list>"}
 
 ## Data kept
-{Q5 as a list, plus "Users mainly in: <place>"}
+{Q5 as a list, plus "Business based in: <place>" and "Users mainly in: <place>"}
 
 ## Payments
 {Q6 → "None" / "One-off" / "Subscriptions" / "Later, not in MVP"}
@@ -177,7 +187,7 @@ Total beginner: no coding knowledge. Claude writes all code. Every plan, step an
 {LATER items}
 
 ## Production needs
-- Expected users (first 3 months): {Q9}
+- Expected usage (first 3 months): {Q9}, plus volume of any per-use extra (e.g. "~300 PDF summaries/month, ~15 pages each")
 - Downtime tolerance: {Q10 → "hobby" / "people rely on it" / "business-critical"}
 - Web address: {Q12}
 - Budget: {Q13}
@@ -198,8 +208,9 @@ Total beginner: no coding knowledge. Claude writes all code. Every plan, step an
 
 ## Compliance
 {Inferred from Q5. One bullet per rule, each with "(inferred: <reason>)":}
-{- Any personal info + users in Canada → PIPEDA}
-{- Users in Quebec → Quebec Law 25}
+{- Any personal info + business or users in Canada → PIPEDA (breach reporting: as soon as feasible when there's a real risk of significant harm)}
+{- Business operating in Québec, or Québec users' personal info → Quebec Law 25 (incl. a privacy assessment before personal info is stored outside Québec)}
+{- Business operating in Québec with public-facing pages, emails or checkout → "FRENCH LANGUAGE: Charter of the French language applies; French must be available (at least equally prominent) for public-facing text"}
 {- Users in Europe → GDPR}
 {- Users in California → CCPA/CPRA}
 {- Health info → "HEALTH DATA: needs extra care (PHIPA/HIPAA may apply)"}
@@ -213,6 +224,7 @@ Total beginner: no coding knowledge. Claude writes all code. Every plan, step an
 - Has accounts / access: {Q14}
 - Credits: {Q15 credits with amount and expiry if known, or "none"}
 - Must use / rules: {Q15 requirements, or "none"}
+- Workplace details: {who owns the account, work sign-in, where code must live, approver; or "n/a"; "unknown: confirm with <who>" where they didn't know}
 
 ## Infrastructure decision
 Chosen: Option {letter}, picked by {the user / Claude at the user's request} on {date}.
@@ -252,13 +264,14 @@ Don't show the raw markdown. Show a short summary:
 >
 > Anything wrong or missing?
 
-Fix anything they correct (if they change something in Parts 2-3 that affects cost, redo Step 3), then say:
+Fix anything they correct (if they change something in Parts 2-4 that affects cost, redo Step 3). When they confirm, set the first line to `Init status: COMPLETE`. Then say:
 
 > "Saved. Next step: type **/greenfield-vibes:research**. Nine specialist AI agents will each study one part of your app (what to build first, how it looks, how to keep data safe, and so on). It takes about 5-10 minutes and you don't need to do anything while it runs."
 
 ## Constraints
 
 - **App first, infrastructure last.** No hosting/provider talk until Part 4.
+- **`Init status: COMPLETE` only after the user confirms the read-back.** Research, start and status check this line.
 - **One question at a time.** Never flood. Skip what's already answered.
 - **Save after every answer.** Re-running init resumes instead of restarting.
 - **No code, no installs, no sign-ups** during init. Detection is read-only.

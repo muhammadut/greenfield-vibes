@@ -12,9 +12,9 @@ Your friend's computer needs three free tools. Check each one, explain what it i
 
 | Tool | Check | Need | Plain meaning |
 |---|---|---|---|
-| Node.js | `node --version` | v20 or newer (LTS) | The engine that runs your app on your computer |
+| Node.js | `node --version` | **20.9 or newer** (the current LTS is best) | The engine that runs your app on your computer |
 | npm | `npm --version` | comes with Node | Downloads the building blocks your app uses |
-| Git | `git --version` | any recent | Makes save points of your work |
+| Git | `git --version` | any recent | Makes save points of your work. On Windows it also provides `bash`, which this plugin's safety checks need |
 | GitHub CLI | `gh --version` | any recent | Backs your work up to GitHub and helps put it online |
 | GitHub login | `gh auth status` | logged in | Lets the backup actually happen |
 
@@ -28,20 +28,21 @@ Show a table: ✅ ready / ❌ missing / ⚠️ too old.
 
 Prefer the system package manager because it's one command the user can approve. Explain before running: "I'm going to install Node.js. Your computer may ask for permission; that's normal, click Yes."
 
-**Windows** (winget is built into Windows 10/11):
+**Windows**: first check `winget --version`. If winget is missing or broken (older or company-managed PCs), use the download pages below instead. Install **Git first**: it includes Git Bash, which this plugin's safety guard needs; after installing it, Claude Code must be restarted.
 - Node.js: `winget install OpenJS.NodeJS.LTS`
 - Git: `winget install Git.Git`
 - GitHub CLI: `winget install GitHub.cli`
 
 **macOS**: check for Homebrew (`brew --version`).
 - If Homebrew is missing, don't install it silently: it asks for the computer password in the terminal, which you can't type for them. Give them the one line from https://brew.sh to paste using `! <command>` in this prompt, and explain the password prompt (typing shows nothing; that's normal).
+- After Homebrew installs, it prints "Next steps" with one or two lines to run (they add `brew` to the terminal's PATH). Have them run those lines with `!`, or the next command will say "brew: command not found".
 - Then: `brew install node git gh`
 
 **Linux**: use the distro's package manager, or nodejs.org instructions for current Node LTS.
 
 If a package-manager install fails, fall back to the download page and give click-by-click steps: https://nodejs.org (the "LTS" button), https://git-scm.com/downloads, https://cli.github.com.
 
-**After installing:** a newly installed tool often isn't visible until the terminal restarts. If a check still fails right after a successful install, say: "Your computer needs to notice the new tool. Close Claude Code, open it again in this same folder, and type **/greenfield-vibes:setup** again." That's expected, not a failure.
+**After installing:** re-check versions in the same shell Claude uses (Node must report 20.9+). A newly installed tool often isn't visible until the terminal restarts. If a check still fails right after a successful install, say: "Your computer needs to notice the new tool. Close Claude Code, open it again in this same folder, and type **/greenfield-vibes:setup** again." That's expected, not a failure.
 
 ## Step 3: Connect GitHub (for online backups)
 

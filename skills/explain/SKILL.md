@@ -51,5 +51,5 @@ Example diagram style:
 - **One idea at a time.** If understanding X needs Y, explain Y in one line inside, don't branch off.
 - **Max ~15 lines plus the picture.** Offer "Want more detail?" instead of writing more.
 - **No new jargon in the explanation.** If you must use a word, define it right there.
-- If a word isn't in `glossary.md` and is likely to come up again, add it there (keep the same table format).
+- `glossary.md` belongs to the plugin and is read-only. If a word isn't there and is likely to come up again, add it to `.vibes/glossary.md` in their project (same table format) and read both next time.
 - **Read-only.** Explaining never changes their app.

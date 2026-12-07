@@ -71,9 +71,29 @@ Both can be installed together and run in the same machine without touching each
 | `SHIPPED` | ship | start, status, hook |
 | `beginner-mode-off` | the user (optional) | hook |
 
+## Hardening after the Codex adversarial review
+
+See `docs/reviews/2026-12-07-codex-adversarial-review.md` for every finding and its disposition. Main additions:
+
+| Addition | Where |
+|---|---|
+| Completion markers that gate the next stage: `Init status: COMPLETE`, `research/RESEARCH_COMPLETE`, `review/REVIEW_COMPLETE` (deleted when the plan is regenerated) | init, research, review, architect, start, status, scaffold, ship, session hook |
+| Research in two waves (product first) and two tiers (Light: 5 agents, Full: 9); re-runs redo only missing/stale reports | research |
+| One **save gate** (staged file names + staged content) used by every commit; repo privacy verified before every first push; no pushing unchecked work after launch | save, scaffold, build, undo, ship, guard |
+| Resume everywhere: init `next:` pointer, build resumes `IN PROGRESS`, scaffold resumes from the staging folder | init, build, scaffold |
+| `skills/init/detect-accounts.sh`: yes/no account detection, no IDs in the transcript | init |
+| `skills/scaffold/move-up.mjs`: shell-independent, never-overwrite, resumable move | scaffold |
+| Production realism: verified email domain, live payments as an approved milestone, caps not alerts, two-account isolation check, admin keys and file storage rules, live database changes need backup + approval | stack-options, agents, roadmap-coach, build, ship |
+| Static sites: `Site type: static` → static export, light research, 3-5 milestones | init, stack-options, research, roadmap-coach, scaffold |
+| Québec/Canada fixes: business location, French-language requirement, Law 25 transfer assessment, PIPEDA breach wording | init, security agent |
+| Undo rebuilt on verified safety copies and `git restore --source` (merge-safe, keeps `.vibes/`) | undo |
+| Guard parses only the command, covers PowerShell/cmd/.NET deletes, restore/switch/stash, remote deletes, public repos; session hook emits labels only | hooks |
+
 ## Known limits (v0.1.0)
 
 - Not yet run end-to-end on a real project. The first real run should be watched by someone technical.
-- Hooks need `bash` (present wherever Claude Code runs on Windows, via Git for Windows) and match commands by text, so they can be fooled by unusual phrasing. They are a seat belt, not a lock.
+- Hooks need `bash` (Git for Windows on Windows; README step 1) and match command text, so unusual phrasing can get past them. They are a seat belt, not a lock. A native Windows hook is deferred.
+- No dedicated secret scanner is bundled (the save gate uses patterns, plus `gitleaks` if installed).
+- One database per app: no separate development database by default; live database changes are protected by backup + approval instead.
 - Beginner mode applies to every session while the plugin is enabled; turn it off per the README if you install it yourself.
 - No native mobile (App Store) path.

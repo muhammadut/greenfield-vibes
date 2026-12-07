@@ -19,13 +19,14 @@ The **app** is always the same Next.js + Tailwind + shadcn/ui starter. The **ser
 ## Recipe (what scaffold runs)
 
 ```bash
-npx create-next-app@latest vibes-app-tmp --yes --use-npm --disable-git
-shopt -s dotglob && mv -n vibes-app-tmp/* . && rmdir vibes-app-tmp
-npx shadcn@latest init --defaults
-npx shadcn@latest add button card input label sonner
+npx --yes create-next-app@latest vibes-app-tmp --yes --use-npm --disable-git --eslint --app --ts --tailwind
+node <plugin>/skills/scaffold/move-up.mjs vibes-app-tmp .     # any shell; never overwrites; resumable
+npx --yes shadcn@latest init --defaults
+npx --yes shadcn@latest add button card input label sonner
 ```
 
 Then, from the plan:
+0. Host/site settings: static sites get `output: 'export'` + unoptimized images (publish `out/`); other hosts get the cloud-architect's "Next.js settings for this host"; the dev script binds `127.0.0.1`.
 1. Theme colour variables from `design-direction.md` → the global CSS file shadcn created.
 2. Fonts via `next/font/google` in the root layout; app name and description in `metadata`.
 3. Real home page (name, pitch, "coming soon" list of v1 features).

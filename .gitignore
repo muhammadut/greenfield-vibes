@@ -35,3 +35,6 @@ venv/
 *.pem
 *.key
 secrets/
+
+# Codex review output
+.codex-reviews/

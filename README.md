@@ -36,6 +36,7 @@ You can also just **type what you want in normal words** ("make the buttons gree
 ## Getting set up (once)
 
 1. **Get Claude Code.** Follow the official install page: https://claude.com/claude-code. You need a Claude subscription.
+   **On Windows, install Git for Windows first** (https://git-scm.com/downloads/win, click through with the default options). Claude Code and this add-on's safety checks use the "Git Bash" it includes.
 2. **Make an empty folder for your app**, e.g. `Documents/my-first-app`.
 3. **Open Claude Code in that folder.**
 4. **Add greenfield-vibes.** Type these two lines into Claude Code, one at a time:
@@ -122,7 +123,11 @@ greenfield-vibes is a fork of the [greenfield plugin](https://github.com/muhamma
 - What changed and why: [`docs/vibes-changes.md`](docs/vibes-changes.md)
 - The original's full manual (9 agents, workflow, design): [`docs/greenfield-original-README.md`](docs/greenfield-original-README.md)
 
-**Beginner mode is on in every session** while this plugin is enabled (that's the point for a beginner). To turn it off: set the environment variable `GREENFIELD_VIBES_BEGINNER=off`, or create an empty file `.vibes/beginner-mode-off` in a project to silence it there. The risky-command guard honours the environment variable too.
+**Beginner mode is on in every session** while this plugin is enabled (that's the point for a beginner). Two separate switches:
+- Plain-English session rules: `GREENFIELD_VIBES_BEGINNER=off`, or an empty file `.vibes/beginner-mode-off` in a project.
+- Risky-command guard: `GREENFIELD_VIBES_GUARD=off`.
+
+The guard is a seat belt, not a lock: it matches command text, so unusual phrasings can get past it. Save points, private backups and the review gates are the real safety net.
 
 ## License
 

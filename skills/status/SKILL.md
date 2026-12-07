@@ -12,12 +12,12 @@ Show where things stand on one screen. Read-only: never create or change files.
 
 | Stage | Done when |
 |---|---|
-| 1. Describe your idea | `.vibes/context.md` exists |
-| 2. Specialists study it | 9 reports in `.vibes/research/` (`product-strategy`, `system-design`, `ux-plan`, `design-direction`, `security-privacy`, `data-architecture`, `cloud-architecture`, `platform-sre`, `test-strategy`, all `.md`) |
+| 1. Describe your idea | first line of `.vibes/context.md` is `Init status: COMPLETE` (if `IN PROGRESS`, show "part-way") |
+| 2. Specialists study it | `.vibes/research/RESEARCH_COMPLETE` exists (it lists which reports were expected for this app's research tier) |
 | 3. Make the plan | `.vibes/plan/PLAN-FOR-HUMANS.md` and `.vibes/plan/roadmap.md` exist |
-| 4. Check the plan | `.vibes/review/security-review.md` and `test-review.md` exist, no unresolved BLOCKER |
+| 4. Check the plan | `.vibes/review/REVIEW_COMPLETE` exists |
 | 5. Create the app | `.vibes/SCAFFOLD_COMPLETE` exists |
-| 6. Build it | count `Status: DONE` vs all `## M` milestones in the roadmap |
+| 6. Build it | `Status: DONE` vs all `## M` milestones **before** the "on the internet" milestone |
 | 7. Put it online | `.vibes/SHIPPED` exists (it holds the live link) |
 
 Also: `git status --short` (unsaved changes?), `git log -1 --format="%ar|%s"` (last save point), `git remote -v` (backed up online?), and the last 3 lines of `.vibes/progress.md`.

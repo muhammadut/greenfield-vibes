@@ -14,15 +14,18 @@ Take the app from "only on my computer" to "anyone with the link can use it", on
 
 ## Step 1: Ready check (do it yourself)
 
-1. Read the chosen host from `## Infrastructure decision` and the going-live section from `cloud-architecture.md`. If that section is missing or thin, look up the host's current official deploy guide for Next.js (Context7 or the provider's docs) before going on, and tell the user you're doing so.
-2. `npm run build` passes. If not, fix it first (`stuck` approach).
-3. Everything is saved: run the `save` skill if `git status --short` shows changes.
-4. GitHub backup exists (`git remote -v`). If not, run the `save` skill's online-backup step (needs `gh auth status` logged in; otherwise `/greenfield-vibes:setup` Step 3).
-5. **Pre-launch safety check.** Go through this list and fix what you can; show the result as a table (✅ / ⚠️ fixed / ❌ needs them):
+1. **Gates:** `.vibes/review/REVIEW_COMPLETE` exists, and every roadmap milestone **before** "Your app is on the internet" is `DONE`. If some aren't: list them plainly. Shipping early is allowed only as a clearly labelled **test version** after they explicitly say so (recorded in `SHIPPED` as `test version`).
+2. Read the chosen host from `## Infrastructure decision` and the going-live section from `cloud-architecture.md`. Treat that section as a plan, not a script: check each command and button against the host's current official docs (Context7 or the provider's site) before running or telling them to click it, and never run a command that sends data anywhere the plan doesn't name. If the section is missing or thin, follow the official Next.js deploy guide for that host.
+3. `npm run build` passes. If not, fix it first (`stuck` approach).
+4. Everything is saved through the save gate (run the `save` skill if `git status --short` shows changes).
+5. The online backup is private and up to date: follow `/greenfield-vibes:save` Step 5, then confirm the latest save point is online (`git status -sb` shows nothing ahead of `origin/main`).
+6. **Pre-launch safety check.** Go through this list and fix what you can; show the result as a table (✅ / ⚠️ fixed / ❌ needs them):
    - No secret keys in any saved file (search tracked files for `sk_live_`, `sk_test_`, `service_role`, `-----BEGIN`, `AKIA`, `ghp_`). `.env*` is git-ignored.
-   - The database's "only your own data" rules are on for every table/collection (RLS policies / Security Rules / scoped queries, as the plan says).
-   - Every server action / API route that touches user data checks who's logged in.
-   - Every pay-as-you-go service (AI, SMS, email, maps, Firebase Blaze, cloud credits) has a spending limit or budget alert set. If not, walk them through setting one now.
+   - The database's "only your own data" rules are on for every table/collection **and** for file storage (RLS policies / Security Rules / scoped queries, as the plan says). Admin keys (service-role, Firebase Admin) are only used in server code that checks ownership itself.
+   - **Two-account check passed** (if there are accounts): test user A can't see, change or delete user B's data or files, and a logged-out visitor sees nothing private.
+   - Every server action / API route that touches user data checks who's logged in. Payment callbacks verify the provider's signature.
+   - **Spending is capped, not just watched.** Every per-use feature has its in-app monthly quota and per-user limit working (test the "limit reached" message), and each pay-as-you-go provider has a hard cap where it offers one. An alert alone is ❌. For a "free only" budget, confirm no service can bill overage.
+   - **Real emails reach real people** (if the app sends email or uses email-link login): the sending domain is verified, and a test email reached an address outside the project team. Built-in/test senders don't count.
    - If personal data is collected: a simple Privacy page exists (what's collected, why, how to get it deleted, contact email). Draft it from `.vibes/research/security-privacy.md` if missing, and say plainly: "This is a starting point, not legal advice."
    - If people have accounts: a way to delete your account (or at least a contact to request it).
    - If it takes money and the host's free tier forbids commercial use: the plan is upgraded or the host changed (check `## Infrastructure decision`).
@@ -34,7 +37,7 @@ Take the app from "only on my computer" to "anyone with the link can use it", on
 Follow the going-live section for the chosen host **one step at a time**, waiting for "done" after each. Rules for every host:
 
 - **Prefer the host's GitHub connection** (push → automatic deploy). If the host only deploys from a CLI, you run the CLI; anything needing a login or password, they run with `! <command>` (e.g. `! az login`, `! vercel login`, `! firebase login`, `! wrangler login`).
-- **Environment variables**: list each variable **name** from `.env.example`, where to type it in the host's settings, and where they find the value (their `.env.local`, or the service's dashboard). Never ask them to paste values into the chat.
+- **Environment variables**: list each variable **name** from `.env.example` with its label (public / server-only), which environment it goes in (production, preview), where to type it in the host's settings, and where they find the value (their `.env.local`, or the service's dashboard). Payment keys must be **test** keys unless the "Take real payments" milestone is done. Never ask them to paste values into the chat.
 - **Accounts marked ✅** in the plan: just log in. **Marked 🆕**: sign-up link first, and say whether a card is needed.
 - Ask them to paste the live link when it's ready.
 
@@ -64,7 +67,7 @@ Use the plan's services; typical items:
 
 ## Step 5: Record it
 
-1. Write `.vibes/SHIPPED` with the date, the host and the live URL.
+1. Only after Step 4 passed: write `.vibes/SHIPPED` with the date, the host, the live URL, and `live` or `test version`.
 2. Set the "on the internet" milestone's `Status:` to `DONE` in the roadmap.
 3. Append to `.vibes/progress.md`: `- {date}: 🚀 Live at {link} ({host})`.
 4. Save point: "Save point: app is live".

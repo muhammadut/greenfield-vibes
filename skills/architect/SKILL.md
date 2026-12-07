@@ -13,20 +13,10 @@ You are the architecture reconciliation orchestrator. Your job is to invoke the 
 
 ## Prerequisites
 
-1. Verify all 9 files exist in `.vibes/research/`:
-   - `product-strategy.md`
-   - `system-design.md`
-   - `ux-plan.md`
-   - `design-direction.md`
-   - `security-privacy.md`
-   - `data-architecture.md`
-   - `cloud-architecture.md`
-   - `platform-sre.md`
-   - `test-strategy.md`
-
-   If any are missing, tell the user: "Missing research files: [list]. Run `/greenfield-vibes:research` first (or re-run for the missing ones)." and stop.
+1. Verify `.vibes/research/RESEARCH_COMPLETE` exists and every report it lists is present. If not: "The specialists haven't finished yet." and follow `/greenfield-vibes:research` (it redoes only what's missing). Stop.
 
 2. Verify `.vibes/plan/` exists (create if not).
+3. **Re-run safety:** if `.vibes/review/REVIEW_COMPLETE` exists, delete it (a new plan needs a new check) and tell the user one line about that. If `.vibes/plan/roadmap.md` exists, tell roadmap-coach to preserve it (see Step 2).
 
 ## Step 1: Reconcile
 
@@ -57,6 +47,8 @@ Dispatch the `greenfield-vibes:system-design-architect` agent with this prompt:
 > ## Words you'll hear (glossary table, 8-15 terms)
 > ```
 >
+> If reconciliation changes any service from `## Infrastructure decision` in context.md, don't just note it: list it as an open question (recommended answer first). When the user accepts the change, update `## Infrastructure decision` in context.md and dispatch `greenfield-vibes:cloud-architect` to regenerate its "Accounts and setup checklist", "Going live, click by click" and "Next.js settings for this host" sections, because scaffold and ship read those.
+>
 > Resolution protocol: when two specialists contradict each other, do not silently pick one. Surface the trade-off explicitly in the relevant ADR and pick the option with the stronger case, documenting the rejected option.
 >
 > Return a summary under 400 words listing: (a) the top 10 ADRs by name, (b) the final tech stack, (c) any unresolved open questions that block scaffold. Do not quote the full architecture document back.
@@ -65,7 +57,7 @@ Dispatch the `greenfield-vibes:system-design-architect` agent with this prompt:
 
 Once reconciliation is done, dispatch the `greenfield-vibes:roadmap-coach` agent:
 
-> Read the reconciled plan in `.vibes/plan/` plus `.vibes/context.md` and the research reports you need. Write `.vibes/plan/roadmap.md` following your instructions exactly. Return a summary under 200 words.
+> Read the reconciled plan in `.vibes/plan/` plus `.vibes/context.md` and the research reports you need. Write `.vibes/plan/roadmap.md` following your instructions exactly. If a roadmap already exists, keep every milestone ID and every `DONE` / `IN PROGRESS` status; only add, re-word or re-order `TODO` milestones. Return a summary under 200 words.
 
 ## After reconciliation
 
