@@ -38,14 +38,14 @@ You can also just **type what you want in normal words** ("make the buttons gree
 1. **Get Claude Code.** Follow the official install page: https://claude.com/claude-code. You need a Claude subscription.
    **On Windows, install Git for Windows first** (https://git-scm.com/downloads/win, click through with the default options). Claude Code and this add-on's safety checks use the "Git Bash" it includes.
 2. **Make an empty folder for your app**, e.g. `Documents/my-first-app`.
-3. **Open Claude Code in that folder.**
-4. **Add greenfield-vibes.** Type these two lines into Claude Code, one at a time:
+3. **Add greenfield-vibes.** In a terminal (in VS Code: **Terminal → New Terminal**), paste these two lines, one at a time:
    ```
-   /plugin marketplace add muhammadut/greenfield-vibes
-   /plugin install greenfield-vibes@greenfield-vibes
+   claude plugin marketplace add muhammadut/greenfield-vibes
+   claude plugin install greenfield-vibes@greenfield-vibes
    ```
-5. **Close Claude Code and open it again** in the same folder, so the add-on switches on.
-6. Type **`/greenfield-vibes:start`**.
+   (Already inside a `claude` session in a terminal? `/plugin marketplace add ...` and `/plugin install ...` work there too. The VS Code chat panel doesn't accept those lines; use the terminal or its `/plugins` dialog.)
+4. **Open that folder** (in VS Code: **File → Open Folder**) and start Claude in a terminal there: type `claude`.
+5. Type **`/greenfield-vibes:start`**.
 
 Missing free tools on your computer (Node.js, Git, GitHub)? Claude checks and helps you install them when they're needed (`/greenfield-vibes:setup`).
 
