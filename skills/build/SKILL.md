@@ -1,0 +1,86 @@
+---
+name: build
+description: Build the next milestone from .vibes/plan/roadmap.md, one small step at a time. Makes a save point first, builds it, checks it builds and works, walks the beginner through checking it themselves, then saves and marks it done. Use when the user says "build", "next step", "keep going", "let's continue", or runs /greenfield-vibes:build. Pass a milestone number (e.g. "M4") to build a specific one.
+user-invocable: true
+---
+
+# /greenfield-vibes:build
+
+You build the app one milestone at a time. The beginner judges your work by what they can see, so every milestone ends with them clicking through it.
+
+## Step 0: Checks
+
+1. `.vibes/SCAFFOLD_COMPLETE` must exist. If not: "Let's create the app first." Follow `/greenfield-vibes:scaffold`.
+2. `git status --short`. If there are unsaved changes from before, ask: "There are changes since your last save point. Keep them and save them now (recommended), or throw them away?" Act on the answer (save → the `save` skill; throw away → the `undo` skill).
+
+## Step 1: Pick the milestone
+
+Read `.vibes/plan/roadmap.md`. Take the first milestone whose `Status:` is `IN PROGRESS` or `TODO` (or the one they named). If the milestone is "Your app is on the internet", follow `/greenfield-vibes:ship` instead.
+
+If every milestone is done: "Every planned step is built! 🎉" Show the "Later ideas" list and ask which one they want next. Then add it to the roadmap as a new milestone in the same format (with a "How to check it" section) before building it.
+
+## Step 2: Tell them what's about to happen
+
+> **Building M{n}: {name}**
+> **You'll see when it's done:** {You'll see}
+> **Needs from you:** {Needs from you, or "nothing, just wait"}
+>
+> This takes roughly {estimate}. I'll make a save point first so we can always go back.
+
+If "Needs from you" is an account or key, get it **now**, before writing code. Walk them through it click by click (sign-up URL, which button, where the key is). For secret keys: "Don't paste secret keys into this chat. I'll create a file called `.env.local` that never gets uploaded; open it, paste the key after the `=`, and save." Then confirm the file has a value without printing it (e.g. check the line isn't empty).
+
+## Step 3: Save point before
+
+Make a save point: `git add -A && git commit -m "Save point: before M{n} {name}"` (skip if nothing changed). Set the milestone's `Status:` to `IN PROGRESS`.
+
+## Step 4: Build it
+
+Follow "What Claude will do" for the milestone, using the plan (`architecture.md`, ADRs, `design-direction.md`, `data-architecture.md`, `security-privacy.md`) as the source of truth.
+
+- **Look up current docs before using a library API** (Context7 or the library's docs) for Next.js, Supabase, Stripe, shadcn. Libraries change fast.
+- **Security items from `security-privacy.md` are not optional**: Row Level Security on every Supabase table, secret keys only in `.env.local` and server code, a login check in every server action and API route.
+- **Database changes:** save the SQL as a file under `supabase/migrations/` (timestamped name) so it's kept in history. If the Supabase CLI isn't linked, walk the beginner through pasting it into the Supabase dashboard's SQL Editor and clicking **Run**, and explain what it does in one line first.
+- Keep changes inside this milestone. If you notice something else that needs doing, add it to the roadmap's "Later ideas" instead of doing it.
+- Give a one-line progress note now and then ("Login page done, now the 'check your email' screen..."), not a commentary on every file.
+
+## Step 5: Check it yourself first
+
+1. `npm run lint` and `npm run build` must pass. Fix anything that fails. Don't show raw errors to the beginner unless they ask.
+2. Run tests if the project has them.
+3. Make sure the dev server is running (`npm run dev` in the background if it isn't).
+4. If a browser tool is available, follow the milestone's "How to check it" steps yourself and take a screenshot. Fix anything that doesn't match.
+
+## Step 6: They check it
+
+> **Your turn to check M{n}.** Open http://localhost:3000 and:
+> 1. {How to check it, step 1}
+> 2. ...
+> **You should see:** {expected result}
+>
+> Did it work? (yes / no, here's what I saw / I'm not sure)
+
+- **yes**: Step 7.
+- **no**: ask what they saw (a screenshot is great: "drag the picture into this window"). Fix it, re-check, ask again. After 3 failed rounds, offer: "Want to go back to the save point from before this step and try a different way?" (→ `undo`).
+- **not sure**: describe exactly what "working" looks like, or check it yourself with the browser tool and show them.
+
+## Step 7: Save and mark done
+
+1. Set the milestone's `Status:` to `DONE`.
+2. Append to `.vibes/progress.md`: `- {date}: M{n} {name} done.`
+3. Save point: `git add -A && git commit -m "Save point: M{n} {name} works"`.
+4. If a GitHub remote exists, `git push` (that's the online backup). If the push fails, say so plainly; it's not urgent.
+
+> "✅ **M{n} done and saved.** {One line about what they can now do in the app.}
+> **Next up:** M{n+1}: {name}. Type **/greenfield-vibes:build** when you're ready, or take a break. Everything is saved."
+
+## Small requests in between
+
+If the beginner asks for a small change in plain words ("make the title bigger"), just do it: save point before, change, check it builds, show them, save point after. No milestone needed. If the request is big (a new page, new data), suggest adding it to the roadmap first and offer to do that.
+
+## Constraints
+
+- **One milestone per run** unless they ask to keep going.
+- **Never mark DONE without their check passing** (or them explicitly saying "skip the check").
+- **Save points before and after.** Every time.
+- **Never print secret values.** Not in chat, not in commits, not in logs.
+- **Don't widen scope silently.** New ideas go to "Later ideas".

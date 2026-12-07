@@ -1,8 +1,10 @@
+> **Note (greenfield-vibes):** this document is inherited from the original greenfield plugin and describes its enterprise workflow and 9 agents. Paths were updated to `.vibes/` and commands to `/greenfield-vibes:`. For what greenfield-vibes changes and adds, see `docs/vibes-changes.md` and the top-level `README.md`.
+
 # Agent Roster & Handoff Protocol
 
 ## The 9 agents
 
-Each agent produces exactly one artifact in `.greenfield/research/`. No agent reads its own output; the system-design-architect reads all 9 in the reconciliation phase.
+Each agent produces exactly one artifact in `.vibes/research/`. No agent reads its own output; the system-design-architect reads all 9 in the reconciliation phase.
 
 | Agent | Input | Output | Invocation phase |
 |---|---|---|---|
@@ -21,14 +23,14 @@ Each agent produces exactly one artifact in `.greenfield/research/`. No agent re
 
 ## Handoff protocol
 
-Agents never talk to each other directly. All communication is via files in `.greenfield/`. Each agent:
+Agents never talk to each other directly. All communication is via files in `.vibes/`. Each agent:
 1. Reads its declared inputs (above)
 2. Writes its declared output (above)
 3. Returns a short summary (<300 words) to the orchestrating skill
 
-The system-design-architect plays the reconciliation role — it is the only agent that reads every other agent's output. In reconciliation mode, it produces the canonical plan in `.greenfield/plan/`, resolving any contradictions explicitly in ADRs.
+The system-design-architect plays the reconciliation role — it is the only agent that reads every other agent's output. In reconciliation mode, it produces the canonical plan in `.vibes/plan/`, resolving any contradictions explicitly in ADRs.
 
-The security-privacy-architect and qa-test-strategist are the only agents invoked in the review phase. They read `.greenfield/plan/` and produce adversarial critiques in `.greenfield/review/`.
+The security-privacy-architect and qa-test-strategist are the only agents invoked in the review phase. They read `.vibes/plan/` and produce adversarial critiques in `.vibes/review/`.
 
 ## Why file-based, not message-based
 

@@ -1,5 +1,20 @@
 {
-  "name": "greenfield",
+  "name": "greenfield-vibes",
   "version": "0.1.0",
-  "description": "Enterprise greenfield plugin: 9 specialist agents research, architect, and scaffold a production-grade reference application from an empty directory."
+  "description": "Greenfield for total beginners. Same 9 specialist planning agents as the greenfield plugin, plus a guided front door, computer setup, plain-English plans, a step-by-step build loop, save points and undo, an error fixer, and one-click shipping to the internet. Assumes the user knows nothing about code.",
+  "author": {
+    "name": "muhammadut"
+  },
+  "license": "MIT",
+  "keywords": [
+    "greenfield",
+    "beginner",
+    "vibe-coding",
+    "no-code-experience",
+    "planning",
+    "scaffold",
+    "nextjs",
+    "supabase",
+    "vercel"
+  ]
 }

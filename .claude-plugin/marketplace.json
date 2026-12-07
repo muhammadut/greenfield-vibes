@@ -1,30 +1,27 @@
 {
-  "name": "greenfield-plugin",
+  "name": "greenfield-vibes",
   "owner": {
     "name": "muhammadut"
   },
   "metadata": {
-    "description": "Enterprise greenfield workflow: research, architect, and scaffold a production-grade starting point using 9 specialist planning agents."
+    "description": "Greenfield for people who have never coded: plan, build, save, fix and ship a real web app with plain-English guidance at every step."
   },
   "plugins": [
     {
-      "name": "greenfield",
-      "source": {
-        "source": "github",
-        "repo": "muhammadut/greenfield-plugin"
-      },
-      "description": "9-agent planning plugin. Interviews you, runs parallel specialist research, reconciles into ADRs/C4/threat model, and scaffolds a compliance-ready reference app with IaC, CI/CD, observability, and design system baked in. Hand off to feature-level workflow once first commit exists.",
+      "name": "greenfield-vibes",
+      "source": "./",
+      "description": "Beginner edition of the greenfield plugin. Start with /greenfield-vibes:start and it tells you what to do next, every time. Interviews you in plain English, runs 9 specialist planning agents, turns the plan into small build steps, builds them with you, keeps save points you can go back to, explains every error, and puts the app online.",
       "version": "0.1.0",
       "license": "MIT",
       "keywords": [
         "greenfield",
+        "beginner",
+        "vibe-coding",
         "planning",
-        "architecture",
         "scaffold",
-        "azure",
-        "multi-agent",
-        "enterprise",
-        "well-architected"
+        "nextjs",
+        "supabase",
+        "vercel"
       ]
     }
   ]

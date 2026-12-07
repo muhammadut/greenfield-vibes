@@ -1,6 +1,6 @@
 # Greenfield Templates
 
-Templates are the paved-road reference applications that `/greenfield:scaffold` hydrates with the plan.
+Templates are the paved-road reference applications that `/greenfield-vibes:scaffold` builds from the plan. In greenfield-vibes the default is `nextjs-supabase-vercel`, which is a recipe (commands + steps) rather than a folder of files.
 
 ## Structure of a template
 
@@ -18,13 +18,14 @@ templates/
     └── ...
 ```
 
-Files outside `.hydrate/` are copied literally. Files inside `.hydrate/` are templates with `{{variable}}` substitution markers that get hydrated by the scaffold skill from `.greenfield/plan/*.md`.
+Files outside `.hydrate/` are copied literally. Files inside `.hydrate/` are templates with `{{variable}}` substitution markers that get hydrated by the scaffold skill from `.vibes/plan/*.md`.
 
 ## Available templates
 
 | Name | Status | Description |
 |---|---|---|
-| `azure-saas-container-apps` | **stub** | Azure Container Apps SaaS with Bicep + AVM, GitHub Actions OIDC, Postgres Flexible Server, App Insights + OTel, Entra External ID, PIPEDA/Law 25 compliance scaffolding, shadcn/ui design system |
+| `nextjs-supabase-vercel` | **default (greenfield-vibes)** | Beginner stack built with the official starter CLIs: Next.js + Tailwind + shadcn/ui, Supabase, Vercel, GitHub. Recipe-based: no stale copied files. |
+| `azure-saas-container-apps` | **stub, advanced only** | Azure Container Apps SaaS with Bicep + AVM, GitHub Actions OIDC, Postgres Flexible Server, App Insights + OTel, Entra External ID, PIPEDA/Law 25 compliance scaffolding, shadcn/ui design system |
 
 ## Adding a template
 

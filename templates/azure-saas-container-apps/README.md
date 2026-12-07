@@ -1,6 +1,6 @@
 # azure-saas-container-apps (stub)
 
-> **Status: v0.1.0 — stub placeholder. Must be built out before `/greenfield:scaffold` can use it.**
+> **Status: v0.1.0 — stub placeholder. Must be built out before `/greenfield-vibes:scaffold` can use it.**
 
 ## Intended scope
 

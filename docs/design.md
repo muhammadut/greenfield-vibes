@@ -1,3 +1,5 @@
+> **Note (greenfield-vibes):** this document is inherited from the original greenfield plugin and describes its enterprise workflow and 9 agents. Paths were updated to `.vibes/` and commands to `/greenfield-vibes:`. For what greenfield-vibes changes and adds, see `docs/vibes-changes.md` and the top-level `README.md`.
+
 # Greenfield Plugin — Design Document
 
 > v0.1.0 — synthesized from 4 parallel research streams in `../../greenfield-research/`
@@ -43,21 +45,21 @@ The resolution: planning earns breadth, implementation earns minimalism. The 9 a
 empty dir
   │
   ▼
-/greenfield:init       → .greenfield/context.md, .greenfield/assets/
+/greenfield-vibes:init       → .vibes/context.md, .vibes/assets/
   │
   ▼
-/greenfield:research   → 9 parallel agents → .greenfield/research/*.md
+/greenfield-vibes:research   → 9 parallel agents → .vibes/research/*.md
   │
   ▼
-/greenfield:architect  → system-design-architect in reconcile mode → .greenfield/plan/
+/greenfield-vibes:architect  → system-design-architect in reconcile mode → .vibes/plan/
   │
   ▼
-/greenfield:review     → security + qa adversarial pair → .greenfield/review/
+/greenfield-vibes:review     → security + qa adversarial pair → .vibes/review/
   │
   ├─── BLOCKED ──▶ revise and re-run architect
   │
   ▼
-/greenfield:scaffold   → hydrate templates/<name>/ → project files
+/greenfield-vibes:scaffold   → hydrate templates/<name>/ → project files
   │
   ▼
 git commit (hand off to Rival)
@@ -93,5 +95,5 @@ Key external references:
 
 - Should the scaffold skill run `npm install` / `pip install` automatically? Currently no — user reviews first.
 - How do we handle template version drift — `cruft`-style template updates?
-- Should there be a `/greenfield:feature "..."` command for capturing features after init?
+- Should there be a `/greenfield-vibes:feature "..."` command for capturing features after init?
 - How do we A/B test the 9-agent roster against a single-agent baseline per the MAST findings?
