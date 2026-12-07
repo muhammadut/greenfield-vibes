@@ -50,17 +50,17 @@ Rules:
 - Each question comes with **2-4 example answers** (or a tick-list) so they're never staring at a blank.
 - If an answer is fuzzy, ask **one** gentle follow-up, then move on. Don't interrogate.
 - If they say "I don't know", pick a sensible default, tell them in one line what you picked, and move on.
-- **Save as you go, answer first:** write the answer to its section in `.vibes/context.md`, *then* move the first line on (e.g. `Init status: IN PROGRESS (next: Q6)`), so an interruption can never skip an unsaved answer. If several answers arrive at once, save them together before asking the next question. Write each section only from its own question; don't pre-fill later sections with guesses. After Q15 the status is `next: PROPOSAL`; after their pick, `next: READBACK`. (Other skills refuse to continue until it says `COMPLETE`.)
-- Show where they are: "**Part 2 of 4: How it works** (question 5 of 15)".
-- **Skip questions the answers already cover.** E.g. if Q1 says "just for me", don't ask how many users. A follow-up still applies when the fact it needs wasn't actually given (e.g. ask where the business is based even if Q1 implies a company). A **static site** (nothing kept, no logins) can skip Q10 (record "hobby").
+- **Save as you go, answer first:** write the answer to its section in `.vibes/context.md`, *then* move the first line on (e.g. `Init status: IN PROGRESS (next: Q6)`), so an interruption can never skip an unsaved answer. If several answers arrive at once, save them together before asking the next question. Write each section only from its own question; don't pre-fill later sections with guesses. Sections with no question of their own (App name, One-line pitch, Site type, Core problem, Compliance) are written at Step 4. After Q15 the status is `next: PROPOSAL`; after their pick, `next: READBACK`. (Other skills refuse to continue until it says `COMPLETE`.)
+- Show where they are: "**Part 2 of 4: How it works** (question 5 of about 15)".
+- **Skip questions the answers already cover.** E.g. if Q1 says "just for me", don't ask how many users. A follow-up still applies when the fact it needs wasn't actually given (e.g. ask where the business is based even if Q1 implies a company). If Q4 is "no accounts", Q5 is "nothing" and the site doesn't promote paid work, skip Q10 (record "hobby").
 - **Never ask about infrastructure before Part 4**, even if they bring it up. Note what they said and say "Good to know, we'll get to that at the end."
 
 ### Part 1 of 4: The idea
 
 1. **What do you want to make?** Describe it like you'd tell a friend. And does it have a name yet? (A working name is fine; we can change it.)
-   _e.g. "an app where my yoga students book classes" / "a site that tracks which board games my group owns" / "a tool that turns my recipe photos into a shopping list"._
+   _e.g. "an app where my piano students book lessons" / "a site that tracks which board games my group owns" / "a tool that turns my recipe photos into a shopping list"._
 2. **Who's going to use it, and why would they bother?** What do they do today instead?
-   _e.g. "my 40 students; today they text me and I lose track" / "just me; I use a messy spreadsheet"._
+   _e.g. "the 25 families I teach; today they message me and I lose track" / "just me; I use a messy spreadsheet"._
 3. **What's the one thing it absolutely has to do on day one?** If it only did one thing, what is it?
 
 ### Part 2 of 4: How it works
@@ -69,10 +69,10 @@ Rules:
    _no, anyone can use it / yes, everyone logs in / only I log in, to manage things / some people have special powers (e.g. staff vs customers)._
 5. **What will the app keep (remember) between visits?** Tick all that fit:
    _lists of things (bookings, items, posts), names, emails, phone numbers, addresses, photos or files, payment info, health info, info about kids under 16, nothing._
-   Follow-up if anything personal, or if it's a business: "Where is your business or organisation based, and where do most of your users live?" _(e.g. "studio in Montréal, students in Québec" / "just me in Ontario" / "users everywhere")_
+   Follow-up if anything personal, a business, or a public site that promotes work: "Where is your business or organisation based, and where do most of your users live?" _(e.g. "studio in Montréal, students in Québec" / "just me in Ontario" / "users everywhere")_
 6. **Will it take money?** _no / one-off payments / monthly subscriptions / maybe later._
 7. **Does it need any of these extras?** Tick all that fit (each one changes what it costs and how it's built):
-   _sends emails (e.g. confirmations) · sends text messages · people upload photos/files · AI features (chat, summarising, reading images) · maps or locations · booking times / calendars · reminders or notifications · an admin page just for you · search · live chat or real-time updates · connects to another app you use (Google Sheets, Shopify, Instagram, ...) · none of these._
+   _sends emails (e.g. confirmations) · sends text messages · people upload photos/files · AI features (chat, summarising, reading images) · maps or locations · booking times / calendars · reminders or notifications · an admin page (for you or staff) · search · live chat or real-time updates · connects to another app you use (Google Sheets, Shopify, Instagram, ...) · none of these._
    For each ticked extra, one follow-up only if it matters for cost: AI → "how often, and on how much? e.g. one short note per visit / a 20-page PDF a few times a day"; files → "photos, PDFs, or big files like videos? roughly how big?"; texts → "how many a month?"; emails → "roughly how many a month, and are reminders part of it?"
 8. **List the things people can do in it.** Start each with "People can...". Don't worry about the order.
    Then help them trim: "Which of these could wait until after it's live?" Mark those as LATER. Keep the first version to the smallest set that delivers the day-one must-have. (Cost the first version only, but check the chosen services *allow* the LATER items, e.g. a shop later.)
@@ -85,9 +85,10 @@ Rules:
     _clean and calm (like Notion) / bold and fun (like Duolingo) / sleek and dark (like Spotify) / warm and friendly (like Airbnb)._
     For a portfolio or shop, their work or products lead and the vibe is the frame around it; say so if the vibe they pick is loud.
     Then: "Mostly on phones, computers, or both?" and "If you have screenshots, drop them in the `.vibes/assets` folder and tell me. No screenshots is completely fine."
-12. **Do you want your own web address** (like `yogawithsam.com`), or is a free one (like `yogawithsam.vercel.app`) fine for now? _free one is fine / I want my own / I already own one._
-    If people will log in with email links or the app sends email, add: "A free address works for building, but real users' emails usually need an address you own. I'll tell you when we look at costs."
-13. **What's your budget for running it each month?** _free only / up to about $20 / up to about $100 / whatever it takes if it's making money._ (Note their currency; most services bill in US dollars, and you'll convert.)
+12. **Do you want your own web address** (like `yogawithsam.com`), or is a free one the host gives you (like `yogawithsam.<host>.app`) fine for now? _free one is fine / I want my own (which?) / I already own one._
+    Already own one: "Does it already have email on it, like you@yourdomain?" (Changing its settings must not break that.)
+    If people will log in or the app sends email, add: "A free address works for building, but real users' emails usually need an address you own. I'll tell you when we look at costs."
+13. **What's your budget for running it each month?** _free only / up to about $20 / up to about $100 / whatever it takes if it's making money._ If the currency isn't obvious, ask "Is that Canadian dollars, US dollars, or another?" (Most services bill in US dollars; you'll convert.)
 
 ### Part 4 of 4: What you already have
 
@@ -97,9 +98,9 @@ Before asking, say: "I'll quickly check which services this computer is already 
 bash "<this skill's folder>/detect-accounts.sh"
 ```
 
-It prints one line per service: `github: yes|no|not-installed`, etc. Use only those words. Never write emails, account IDs, subscription IDs or keys into any file. (`<this skill's folder>` is the folder this SKILL.md is in; use its absolute path.) If `bash` isn't available or the script fails, skip detection without fuss and rely on Q14.
+It prints one line per service: `github: yes|no|not-installed`, etc. Use only those words. Never write emails, account IDs, subscription IDs or keys into any file. (`<this skill's folder>` is the folder this SKILL.md is in; use its absolute path with forward slashes, and run it with the Bash tool, which is Git Bash on Windows.) If `bash` isn't available or the script fails, skip detection without fuss and rely on Q14. `not-installed` only means the tool isn't on this computer; it says nothing about accounts.
 
-**Their answer wins over the detector.** A login on this computer may be a work account, a shared computer, or someone else's. If something was detected that they don't tick in Q14, ask once: "This computer is logged in to {service}. Is that your own account, one you'd use for this app?" Only accounts they confirm count as theirs.
+**Their answer wins over the detector.** A login on this computer may be a work account, a shared computer, or someone else's. If services were detected that they don't tick in Q14, ask about them **together, in one question**: "This computer is also logged in to {services}. Are any of those your own accounts you'd use for this app?" Only accounts they confirm count as theirs.
 
 14. **Which of these do you already have an account with, or access to through work or school?** Tick all that fit. ("Already logged in on this computer: {detected list}", if any.)
     _GitHub · Vercel · Netlify · Supabase · Firebase / Google Cloud · Microsoft Azure · Amazon Web Services (AWS) · Cloudflare · a web address (domain) you own, and where you bought it · Stripe · Google Workspace or Microsoft 365 (work email) · an AI service (OpenAI, Anthropic/Claude, Google Gemini) with an API key · none of these, that's fine._
@@ -115,7 +116,7 @@ Now you know what the app needs and what they have. Read `stack-options.md` in t
 
 1. Work out the **needs list** from Parts 2-3: hosting, database, logins, file storage, email, payments, AI, and so on. Only include what the app actually needs.
 2. Apply the decision rules in `stack-options.md` in order: hard requirements first, must cover every need within budget, commercial use, reliability, then **rank by cost at the expected scale** (after credits), with friction breaking near-ties, then reuse what they have. Show **1-3 options**: only show options that genuinely work. If nothing fits the budget or rules, say so plainly and offer the smallest change that makes it fit (e.g. "drop text messages from version 1", "$5/month more").
-3. **Check current prices and free-tier limits** with a quick web search for any provider you're about to put a number on. Free tiers change often; never quote from memory. Write the date you checked. If they want a new web address, check it's available.
+3. **Check current prices and free-tier limits** with a quick web search for any provider you're about to put a number on. Free tiers change often; never quote from memory. Write the date you checked. If they want a new web address, check it with the official registry lookup (see `stack-options.md`); if taken, offer 2-3 free alternatives in the proposal.
 4. Present it like this (recommended option first, plain English, no more than 3 options):
 
 > **Here's how I'd run your app.** Based on what it needs (logins, saving bookings, confirmation emails) and what you have (GitHub, Azure credits):
@@ -135,13 +136,14 @@ Now you know what the app needs and what they have. Read `stack-options.md` in t
 > **Before real users can log in or get emails:** {only if it applies: what must happen first, e.g. "buy a web address (~$X/year) and connect it to the email service", or for workplace apps "IT needs to: add a DNS record, approve the work sign-in, allow the app to send from a shared mailbox". Leave this line out when there are no logins and no emails.}
 > I recommend **A**. Say "go with A", or pick another if something there matters more to you.
 
-   Template notes: count **every** new account in the accounts row. Show the currency once (e.g. "prices in US dollars"). Yearly costs (web address) go in the cost cells as "+ about $X/year". Credit-funded options show the cost after credits end, in the same cell.
+   Template notes: count **every** new account in the accounts row. Show the currency once (e.g. "prices in US dollars"). Show a converted figure in the cells if their budget is in another currency. Yearly costs (web address) go in the cost cells as "+ about $X/year"; costs they already pay say "(you already pay this)". Credit-funded options show the cost after credits end, in the same cell. Each option includes how people log in. Explain any hands-on step in plain words (e.g. "nameservers: the setting at Namecheap that says which company runs your address").
 
 5. If they ask a question about an option, answer it in plain words and re-offer the choice. If they pick a non-recommended option, accept it; mention the main trade-off once, without arguing.
+6. After the pick, write `## Infrastructure decision`, update the sections the pick changes (e.g. login method in `## Accounts and login`, a retention rule in `## Data kept`, the email service in `## Extras needed`), each marked "(decided at proposal)", then set `next: READBACK`.
 
 ## Step 4: Write context.md
 
-Write `.vibes/context.md` with **exactly** these section headers (the agents look for them by name). Their words where it says so; your translation where it says so.
+This is the template for `.vibes/context.md`. The skeleton from Step 1 already has it; fill it in as you go (don't recreate the file), keeping **exactly** these section headers, sub-headers and labels (the agents look for them by name). Their words where it says so; your translation where it says so.
 
 ```markdown
 Init status: {IN PROGRESS (next: Q<n> | PROPOSAL | READBACK) | COMPLETE}
@@ -184,7 +186,7 @@ Total beginner: no coding knowledge. Claude writes all code. Every plan, step an
 {Q6 → "None" / "One-off" / "Subscriptions" / "Later, not in MVP"}
 
 ## Extras needed
-{Q7 as a list, each with the cost-relevant detail, e.g. "AI: summarise one note per visit, ~200/day"; or "None"}
+{Q7 as a list, each with the cost-relevant detail, e.g. "AI: summarise one note per visit, ~200/day"; or "None". Extras moved to LATER in Q8 stay here marked "(later)"}
 
 ## MVP features
 {Q8 minus LATER items, numbered, each starting "People can..."}
@@ -223,10 +225,11 @@ Total beginner: no coding knowledge. Claude writes all code. Every plan, step an
 {- Users in Europe → GDPR}
 {- Users in California → "CCPA/CPRA only if the business meets its size thresholds; probably not at launch"}
 {- Health info → "HEALTH DATA: needs extra care (PHIPA/HIPAA may apply)"}
-{- Users may be children or teens → "CHILDREN'S DATA: set a minimum sign-up age; parental consent below the local age (e.g. under 14 in Québec, under 13 for US users)"}
-{- Takes money → "Card data handled only by the payment provider (never stored by us)"; in Canada add "SALES TAX: GST/HST (and QST in Québec) may apply once revenue passes the small-supplier threshold; a tax tool or merchant of record can handle it"}
+{- Users could be under 18 (e.g. school or university students) → "CHILDREN'S DATA: set a minimum sign-up age; parental consent below the local age (e.g. under 14 in Québec, under 13 for US users)"}
+{- Takes money → "Card data handled only by the payment provider (never stored by us)"; in Canada add "SALES TAX: GST/HST, plus provincial sales tax where it applies (QST in Québec; PST in BC, Saskatchewan, Manitoba on some digital services), once revenue passes the small-supplier threshold; a tax tool or merchant of record can handle it"}
+{- Keeps business records (expenses, invoices, receipts) → "RECORD KEEPING: keep as long as tax rules require (generally 6 years in Canada); never auto-delete them"}
 {- Data residency rule from Q15 → "DATA RESIDENCY: <rule>", applied to every service that stores or processes personal data, including email and AI}
-{- Nothing personal → "None (no personal data stored)", plus any public-site basics that apply: "no tracking cookies → no cookie banner"; "a public email address attracts spam (prefer a contact link or form)"; "copyright notice for original work"}
+{- Nothing personal → "None (no personal data stored)", plus any public-site basics that apply: "no tracking cookies → no cookie banner"; "a plain email link exposes the address to spam bots (a contact form or a lightly hidden address helps)"; "copyright notice for original work"}
 
 ## Available infrastructure
 - Logged in on this computer: {detected services, names only; mark any they did not confirm as theirs "(not confirmed as theirs)"}
@@ -248,6 +251,7 @@ New accounts needed (in order): {list, or "none"}
 Hands-on steps outside Claude: {e.g. "IT adds a DNS record for expenses.company.ca", "move samink.art's nameservers at Namecheap"; or "none"}
 Currency: {e.g. "USD; budget is in CAD"}
 Prices checked on: {date}
+Known risks: {the "Good to know" warnings for the chosen option, e.g. "free database pauses after 7 days without visitors; no daily backups → weekly export planned"; or "none"}
 Rejected options: {one line each with the reason, runner-ups included}
 
 ## Stack preferences
@@ -272,6 +276,7 @@ Don't show the raw markdown. Show a short summary:
 > - **Looks like:** ...
 > - **Runs on:** {chosen option in plain words}, about **{cost}** a month to start{, plus about $X/year for the web address}.
 > - **Privacy rules that apply:** ... (worked out from your answers; the security specialist will double-check.)
+> - **Someone else must do:** {hands-on steps outside Claude, e.g. "IT: 4 small steps" / "you: buy the web address and activate payments"; leave out if none}
 >
 > Anything wrong or missing?
 

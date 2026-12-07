@@ -89,6 +89,19 @@ See `docs/reviews/2026-12-07-codex-adversarial-review.md` for every finding and 
 | Undo rebuilt on verified safety copies and `git restore --source` (merge-safe, keeps `.vibes/`) | undo |
 | Guard parses only the command, covers PowerShell/cmd/.NET deletes, restore/switch/stash, remote deletes, public repos; session hook emits labels only | hooks |
 
+## Persona testing (2026-12-07)
+
+Four headless runs of `/greenfield-vibes:init`, each answered from a script, plus a regression re-run after fixes:
+
+| Persona | Constraints | Result (after fixes) |
+|---|---|---|
+| A: Québec yoga studio | Bookings, logins, memberships, emails; French; $0-20; no accounts | Netlify + Supabase (Canada) + Resend + Stripe; caught that the wanted .ca domain was taken; Law 25, French, sales tax flagged |
+| B: Workplace expense app | Must be Azure, data in Canada, work sign-in, $1,000 credits | Azure (Toronto) + Cosmos DB free tier + private Blob + Entra ID + Microsoft 365 mailbox; corrected the credit expiry from the published terms; listed IT's steps |
+| C: Illustrator portfolio | Static, owns a domain, free only | Static export on Cloudflare Pages (private repo); Vercel Hobby and GitHub Pages rejected for commercial/public-code reasons |
+| D: AI PDF summariser | Thousands of students, ~2,000 uploads/month, CA$20, own OpenAI key | Netlify + Supabase + OpenAI with in-app quotas, per-user limits, size limits and a prepaid hard stop |
+
+Every run produced a complete `context.md` (all headers, `Init status: COMPLETE`, no personal identifiers). The skill gaps each run reported were fixed in `skills/init/SKILL.md` and `skills/init/stack-options.md` (see the two commits after the Codex hardening).
+
 ## Known limits (v0.1.0)
 
 - Not yet run end-to-end on a real project. The first real run should be watched by someone technical.
